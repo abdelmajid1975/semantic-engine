@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>محرك التوليد الدلالي المزدوج (البصري - الصوتي) | الإصدار الذكي</title>
+  <meta name="description" content="تطبيق تفاعلي لتحليل الكلمات العربية المشتقة واستخراج جذورها الثلاثية وتفكيك بنيتها الهندسية والحركية وفق نموذج التوليد الدلالي المزدوج (22 × 3)." />
+
+  <!-- Open Graph / WhatsApp / Facebook Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="محرك التوليد الدلالي المزدوج (البصري - الصوتي)" />
+  <meta property="og:description" content="اكتب أي كلمة عربية مشتقة أو جذراً ثلاثياً لتحليله تلقائياً واستخراج معادلته الهندسية ومعامل التحول الفيزيائي (α)." />
+  <meta property="og:image" content="og-preview.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="محرك التوليد الدلالي المزدوج (البصري - الصوتي)" />
+  <meta name="twitter:description" content="تحليل الكلمات العربية المشتقة واستخراج جذورها الثلاثية وتفكيك معادلتها الهندسية والحركية." />
+  <meta name="twitter:image" content="og-preview.png" />
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-soft: #e0f2fe;
+      --accent: #4f46e5;
+      --pos-bg: #dcfce7;
+      --pos-text: #166534;
+      --neg-bg: #fee2e2;
+      --neg-text: #991b1b;
+      --zero-bg: #fef3c7;
+      --zero-text: #92400e;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-2: #1e293b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #334155;
+        --primary: #38bdf8;
+        --primary-dark: #0284c7;
+        --primary-soft: rgba(56, 189, 248, 0.14);
+        --accent: #818cf8;
+        --pos-bg: rgba(22, 101, 52, 0.35);
+        --pos-text: #86efac;
+        --neg-bg: rgba(153, 27, 27, 0.35);
+        --neg-text: #fca5a5;
+        --zero-bg: rgba(146, 64, 14, 0.35);
+        --zero-text: #fcd34d;
+        --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 24px 18px;
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .badge-v4 {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .input-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .input-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .search-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .search-box input {
+      flex: 1;
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 0 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .chips-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .chips-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .chip:hover, .chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .stem-banner {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stem-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stem-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .root-letters {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: var(--text);
+    }
+
+    .stem-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .formula-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .formula-code {
+      direction: ltr;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .alpha-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .alpha-pos { background: var(--pos-bg); color: var(--pos-text); }
+    .alpha-neg { background: var(--neg-bg); color: var(--neg-text); }
+    .alpha-zero { background: var(--zero-bg); color: var(--zero-text); }
+
+    .synthesis-box {
+      background: linear-gradient(to left, var(--primary-soft), transparent);
+      border-right: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .synthesis-box h3 {
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .synthesis-box p {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .positions-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pos-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .pos-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .pos-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .pos-symbol {
+      direction: ltr;
+      font-family: monospace;
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: var(--primary);
+    }
+
+    .pos-letter {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .pos-meaning {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .law-alert {
+      background: var(--zero-bg);
+      color: var(--zero-text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+    }
+
+    details summary {
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .matrix-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .matrix-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    .matrix-item-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      margin-bottom: 4px;
+      color: var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-v4">الإصدار الرابع المطور • محلل الصرف والجذور التلقائي</div>
+      <h1>محرك التوليد الدلالي المزدوج</h1>
+      <p>أدخل أي كلمة عربية مشتقة (مثل: مكتبة، استخراج، رحمة) أو جذراً ثلاثياً لاستخراج الجذر وتفكيك بنيته الهندسية فوراً.</p>
+    </header>
+
+    <section class="card">
+      <label for="wordInput" class="input-label">أدخل الكلمة المشتقة أو الجذر الثلاثي:</label>
+      <p class="input-hint">يقوم المحلل الصرفي بتجريد السوابق واللواحق وحروف الزيادة تلقائياً للوصول إلى الجذر الثلاثي.</p>
+      
+      <div class="search-box">
+        <input type="text" id="wordInput" placeholder="مثال: مكتبة، استعلم، رحمة، كسر..." value="مكتبة" />
+        <button class="btn-primary" id="analyzeBtn">تحليل</button>
+      </div>
+
+      <div class="chips-title">أمثلة للكلمات المشتقة والجذور (اضغط للتجربة):</div>
+      <div class="chips-scroll" id="examplesBar">
+        <button class="chip" data-word="مكتبة">مكتبة (ك-ت-ب)</button>
+        <button class="chip" data-word="استعلم">استعلم (ع-ل-م)</button>
+        <button class="chip" data-word="رحمة">رحمة (ر-ح-م)</button>
+        <button class="chip" data-word="محرمات">محرمات (ح-ر-م)</button>
+        <button class="chip" data-word="انكسار">انكسار (ك-س-ر)</button>
+        <button class="chip" data-word="مصفاة">مصفاة (ص-ف-و)</button>
+        <button class="chip" data-word="طواف">طواف (ط-و-ف)</button>
+        <button class="chip" data-word="تبحر">تبحر (ب-ح-ر)</button>
+        <button class="chip" data-word="مملكة">مملكة (م-ل-ك)</button>
+        <button class="chip" data-word="تسليم">تسليم (س-ل-م)</button>
+      </div>
+    </section>
+
+    <section class="card" id="resultCard">
+      <div class="stem-banner">
+        <div class="stem-row">
+          <span class="stem-tag" id="stemStatus">الجذر الثلاثي المستخرج:</span>
+          <span class="root-letters" id="extractedRoot">ك - ت - ب</span>
+        </div>
+        <div class="stem-note" id="stemDetail">الكلمة المدخلة: "مكتبة" ← تم تجريد الزوائد الصرفية للوصول إلى الجذر.</div>
+      </div>
+
+      <div class="formula-box">
+        <div class="formula-code" id="formulaDisplay">W = f(Ak ⊕ Tx ⊕ C)</div>
+        <div id="alphaBadge" class="alpha-pill alpha-zero">حالة التفاعل الفيزيائي</div>
+      </div>
+
+      <div class="synthesis-box">
+        <h3>التوليد الدلالي الهندسي المركّب:</h3>
+        <p id="synthesisText"></p>
+      </div>
+
+      <div id="lawAlert" class="law-alert" style="display:none;"></div>
+
+      <div class="positions-grid">
+        <div class="pos-card">
+          <div class="pos-header">
+            <span class="pos-title">الموقع الأول (X) — الفاعل ونقطة الانطلاق</span>
+            <span class="pos-symbol" id="symX">Ak</span>
+          </div>
+          <div class="pos-letter" id="letX">الكاف (كف مفتوحة)</div>
+          <div class="pos-meaning" id="meanX">ممارسة فعل مادي</div>
+        </div>
+
+        <div class="pos-card">
+          <div class="pos-header">
+            <span class="pos-title">الموقع الثاني (Y) — الآلية والتحول</span>
+            <span class="pos-symbol" id="symY">Tx</span>
+          </div>
+          <div class="pos-letter" id="letY">التاء (علامة/ختم)</div>
+          <div class="pos-meaning" id="meanY">تثبيت وتكرار منتظم</div>
+        </div>
+
+        <div class="pos-card">
+          <div class="pos-header">
+            <span class="pos-title">الموقع الثالث (Z) — الغاية والحالة النهائية</span>
+            <span class="pos-symbol" id="symZ">C</span>
+          </div>
+          <div class="pos-letter" id="letZ">الباء (بيت)</div>
+          <div class="pos-meaning" id="meanZ">استقرار وامتلاء</div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button class="btn-secondary" id="copyBtn">📋 نسخ التحليل الكامل</button>
+        <button class="btn-secondary" id="shareBtn">📤 مشاركة النتيجة</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>
+          <span>📖 المصفوفة الكبرى للرموز الـ 22 (اضغط للعرض)</span>
+          <span>▼</span>
+        </summary>
+        <div class="matrix-list" id="matrixList"></div>
+      </details>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">تم النسخ إلى الحافظة!</div>
+
+  <script>
+    // المصفوفة الكبرى للرموز الـ 22 من الوثيقة الرسمية (v4)
+    const SYMBOLS = {
+      'ا': { num: 1, name: 'الألف', pic: 'رأس ثور', code: 'Ao', base: 'القوة الأولية', x: 'تفجير طاقة / بدء سيادة', y: 'تمدد عمودي / توكيد', z: 'ثبات مطلق / انتهاء' },
+      'أ': { num: 1, name: 'الألف', pic: 'رأس ثور', code: 'Ao', base: 'القوة الأولية', x: 'تفجير طاقة / بدء سيادة', y: 'تمدد عمودي / توكيد', z: 'ثبات مطلق / انتهاء' },
+      'إ': { num: 1, name: 'الألف', pic: 'رأس ثور', code: 'Ao', base: 'القوة الأولية', x: 'تفجير طاقة / بدء سيادة', y: 'تمدد عمودي / توكيد', z: 'ثبات مطلق / انتهاء' },
+      'آ': { num: 1, name: 'الألف', pic: 'رأس ثور', code: 'Ao', base: 'القوة الأولية', x: 'تفجير طاقة / بدء سيادة', y: 'تمدد عمودي / توكيد', z: 'ثبات مطلق / انتهاء' },
+      'ء': { num: 1, name: 'الهمزة', pic: 'رأس ثور', code: 'Ao', base: 'القوة الأولية', x: 'تفجير طاقة / بدء سيادة', y: 'تمدد عمودي / توكيد', z: 'ثبات مطلق / انتهاء' },
+      'ب': { num: 2, name: 'الباء', pic: 'بيت', code: 'C', base: 'الاحتواء', x: 'تأسيس وعاء / قاعدة', y: 'حصر في الداخل', z: 'استقرار وامتلاء' },
+      'ج': { num: 3, name: 'الجيم', pic: 'عصا/جمل', code: 'Jg', base: 'الرفع والجمع', x: 'إطلاق حركة صاعدة', y: 'تراكم وارتفاع كتلي', z: 'علو واجتماع كلي' },
+      'د': { num: 4, name: 'الدال', pic: 'باب', code: 'Dt', base: 'العبور والتحول', x: 'فتح مدخل / انتقال', y: 'عبور وتغيير حالة', z: 'وصول ونفوذ جديد' },
+      'ه': { num: 5, name: 'الهاء', pic: 'نداء/تنفس', code: 'He', base: 'التخلخل والتلاشي', x: 'انبعاث حيوي / اندفاع', y: 'توسع وتفريغ تدريجي', z: 'خفة وانحلال في الفضاء' },
+      'ة': { num: 5, name: 'الهاء', pic: 'نداء/تنفس', code: 'He', base: 'التخلخل والتلاشي', x: 'انبعاث حيوي / اندفاع', y: 'توسع وتفريغ تدريجي', z: 'خفة وانحلال في الفضاء' },
+      'و': { num: 6, name: 'الواو', pic: 'خطّاف/وتد', code: 'Wc', base: 'الربط المرن', x: 'وصل طرفين / علاقة', y: 'تدوير وتوسيط وتليين', z: 'ترابط والتفاف مستمر' },
+      'ز': { num: 7, name: 'الزاي', pic: 'فأس/سلاح', code: 'Zv', base: 'البتر والاهتزاز', x: 'قطع حاد / دفع سريع', y: 'تذبذب وانزلاق', z: 'انفصال تام وتحرر' },
+      'ح': { num: 8, name: 'الحاء', pic: 'سياج', code: 'B', base: 'الحدّ والعزل', x: 'وضع حاجز / عزل', y: 'تقييد حركة / تصفية', z: 'انغلاق وحماية' },
+      'ط': { num: 9, name: 'الطاء', pic: 'عجلة/سلة', code: 'Tp', base: 'الدوران والإحاطة', x: 'حركة دائرية / بسط', y: 'لفّ وطيّ وكبس شامل', z: 'إحاطة كاملة واستدارة' },
+      'ي': { num: 10, name: 'الياء', pic: 'ذراع ويد', code: 'Yd', base: 'التوجيه الدقيق', x: 'توجيه طاقة / ملكية', y: 'امتداد أفقي وتخصيص', z: 'نسبة وبلوغ الهدف' },
+      'ى': { num: 10, name: 'الياء', pic: 'ذراع ويد', code: 'Yd', base: 'التوجيه الدقيق', x: 'توجيه طاقة / ملكية', y: 'امتداد أفقي وتخصيص', z: 'نسبة وبلوغ الهدف' },
+      'ك': { num: 11, name: 'الكاف', pic: 'كف مفتوحة', code: 'Ak', base: 'التشكيل والفعل', x: 'ممارسة فعل مادي', y: 'إمساك وتغطية وتشكيل', z: 'اكتمال وتمكّن' },
+      'ل': { num: 12, name: 'اللام', pic: 'عصا توجيه', code: 'L', base: 'التوجيه والربط', x: 'قيادة مسار نحو هدف', y: 'التفاف وتوصيل', z: 'خضوع وبلوغ الغاية' },
+      'م': { num: 13, name: 'الميم', pic: 'ماء', code: 'F', base: 'السيولة والمادة', x: 'تدفق وانبعاث مادي', y: 'ذوبان وامتزاج', z: 'تراكم وعمق' },
+      'ن': { num: 14, name: 'النون', pic: 'سمكة', code: 'N', base: 'الانسياب الحركي', x: 'اندفاع حيوي في وسط', y: 'تغلغل ونفوذ وتكاثر', z: 'استقرار في العمق' },
+      'س': { num: 15, name: 'السين', pic: 'دعامة/سن', code: 'S', base: 'الثبات والقطع', x: 'تثبيت / شقّ مسار', y: 'تدرج وتمشيط وتفريق', z: 'استقرار وسلاسة' },
+      'ع': { num: 16, name: 'العين', pic: 'عين/نبع', code: 'Po', base: 'البروز والانبثاق', x: 'تفجير منبع / تأسيس أصل', y: 'استخراج الباطن للظاهر', z: 'تعيين ووضوح تام' },
+      'ف': { num: 17, name: 'الفاء', pic: 'فم', code: 'Fp', base: 'الفتح والفصل', x: 'فتح فجوة / انفجار أولي', y: 'شقّ وتفريق ونفخ', z: 'انكشاف وانفصال' },
+      'ص': { num: 18, name: 'الصاد', pic: 'صنارة', code: 'Sp', base: 'الجذب والاصطفاء', x: 'تصويب دقيق / إمساك', y: 'تصفية وتصلب وضغط', z: 'خلوص ونقاء وظفر' },
+      'ق': { num: 19, name: 'القاف', pic: 'مؤخرة رأس', code: 'Qc', base: 'التركيز والعمق', x: 'تجميع طاقة في بؤرة', y: 'ضغط شديد واستقرار', z: 'تمكّن وعمق نهائي' },
+      'ر': { num: 20, name: 'الراء', pic: 'رأس', code: 'E', base: 'الامتداد', x: 'انطلاق من القمة', y: 'تكرار وتتابع الحركة', z: 'بلوغ وانتشار' },
+      'ش': { num: 21, name: 'الشين', pic: 'ضرس/سن', code: 'Sh', base: 'التفريق والتشعب', x: 'تفتيت / بثّ شعاع', y: 'طحن وتشتيت متشعب', z: 'تبعثر وتغلغل دقيق' },
+      'ت': { num: 22, name: 'التاء', pic: 'علامة/ختم', code: 'Tx', base: 'الحسم والختم', x: 'تحديد بداية / قطع', y: 'تثبيت وتكرار منتظم', z: 'إغلاق ونهاية وملكية' }
+    };
+
+    // معجم مرجعي للجذور الشائعة لتعزيز دقة الاستخراج الصرفي للـ Stemmer
+    const KNOWN_ROOTS = new Set([
+      'كتب','رحم','حرم','حمم','بحر','حبر','قرب','كسر','نشر','دفع','نهر','طوف','صفو','قلب','علم','سلم','ملك','بني','قتل','ضرب',
+      'سمع','فعل','سيل','غطي','قطع','نظف','خرج','دخل','فتح','غلق','جمع','فرق','نصر','شكر','صبر','ذكر','فكر','نظر','بصر','سمو',
+      'علو','نزل','صعد','جلس','وقف','مشي','جري','اكل','شرب','نوم','يقظ','حفظ','ضيع','وجد','فقد','باع','شري','عمل','صنع','زرع',
+      'حصد','بسط','قبض','رفع','وضع','وصل','فصل','عقد','حلل','شدد','مدد','ردد','عدد','جدد','حدد','سدد','هدي','غوي','رشد','ضلل'
+    ]);
+
+    // خوارزمية استخراج الجذر الثلاثي العربي (Light + Pattern Stemmer)
+    function extractTrilateralRoot(rawInput) {
+      // 1. تنظيف التشكيل والتطويل والرموز غير العربية
+      let clean = rawInput
+        .replace(/[ً-ٰٟـ]/g, '')
+        .replace(/[^ء-ي]/g, '')
+        .trim();
+
+      if (!clean) return { root: 'كتب', original: rawInput, method: 'جذر افتراضي' };
+
+      // معالجة التضعيف (الشدة) إذا كُتب الحرف مكرراً مثل "حمم" أو "مدد"
+      if (clean.length === 3) {
+        return { root: clean, original: rawInput, method: 'جذر ثلاثي مباشر' };
+      }
+
+      let word = clean;
+
+      // 2. إزالة السوابق التعريفية والجر والعطف
+      const prefixes = ['وبال', 'فبال', 'كال', 'وال', 'فال', 'بال', 'لل', 'ال', 'وس', 'فس', 'سي', 'ست', 'سن', 'سا', 'است', 'مست', 'مت', 'من', 'ان', 'ات'];
+      for (const pre of prefixes) {
+        if (word.startsWith(pre) && word.length - pre.length >= 3) {
+          const candidate = word.slice(pre.length);
+          if (candidate.length === 3 && KNOWN_ROOTS.has(candidate)) {
+            return { root: candidate, original: rawInput, method: `تجريد السابقة "${pre}"` };
+          }
+        }
+      }
+
+      // إزالة "ال" التعريف أولاً إن وجدت
+      if (word.startsWith('ال') && word.length > 4) {
+        word = word.slice(2);
+      }
+
+      // 3. إزالة اللواحق (الضمائر وعلامات الجمع والتأنيث)
+      const suffixes = ['تموها', 'تكما', 'كما', 'هم', 'هن', 'نا', 'كم', 'كن', 'ات', 'ون', 'ين', 'ان', 'ية', 'تي', 'تن', 'تم', 'وا', 'تا', 'ة', 'ه', 'ي', 'ك', 'ت', 'ا'];
+      for (const suf of suffixes) {
+        if (word.endsWith(suf) && word.length - suf.length >= 3) {
+          const trimmed = word.slice(0, -suf.length);
+          if (trimmed.length === 3) {
+            return { root: trimmed, original: rawInput, method: `تجريد اللاحقة "${suf}"` };
+          }
+          word = trimmed;
+          break;
+        }
+      }
+
+      // إعادة فحص السوابق بعد إزالة اللواحق
+      for (const pre of prefixes) {
+        if (word.startsWith(pre) && word.length - pre.length >= 3) {
+          const trimmed = word.slice(pre.length);
+          if (trimmed.length === 3) {
+            return { root: trimmed, original: rawInput, method: `تجريد السابقة "${pre}" واللواحق` };
+          }
+          word = trimmed;
+          break;
+        }
+      }
+
+      // 4. مطابقة الأوزان الصرفية الشهيرة (مفعول، فاعل، مفعال، تفعيل، افتعال، انفعال، استفعال، فعالة...)
+      if (word.length === 4) {
+        // مَفْعَل / مَفْعِل / مِفْعَل (مثل: مكتب، مجلس)
+        if (word[0] === 'م') {
+          const c = word.slice(1);
+          if (KNOWN_ROOTS.has(c)) return { root: c, original: rawInput, method: 'وزن مَفْعَل / مُفْعِل' };
+        }
+        // فَاعِل (مثل: كاتب)
+        if (word[1] === 'ا') {
+          const c = word[0] + word[2] + word[3];
+          if (KNOWN_ROOTS.has(c) || !['ا','و','ي'].includes(word[0])) return { root: c, original: rawInput, method: 'وزن فَاعِل' };
+        }
+        // فَعِيل / فَعُول / فَعَال (مثل: رحيم، غفور، كتاب)
+        if (['ي', 'و', 'ا'].includes(word[2])) {
+          const c = word[0] + word[1] + word[3];
+          return { root: c, original: rawInput, method: 'وزن فَعِيل / فَعُول / فَعَال' };
+        }
+        // تَفْعِل (مثل: تبحر، تعلم)
+        if (word[0] === 'ت') {
+          const c = word.slice(1);
+          return { root: c, original: rawInput, method: 'وزن تَفَعُّل' };
+        }
+        // أَفْعَل (مثل: أكرم، أخرج)
+        if (['أ', 'ا', 'إ'].includes(word[0])) {
+          const c = word.slice(1);
+          return { root: c, original: rawInput, method: 'وزن أَفْعَل' };
+        }
+        // الافتراضي للكلمة الرباعية: حذف حرف الزيادة الأول أو الثالث
+        if (['م', 'ت', 'ن', 'ي', 'ا'].includes(word[0])) {
+          return { root: word.slice(1), original: rawInput, method: 'تجريد حرف المضارعة/الميم الزائدة' };
+        }
+        return { root: word.slice(0, 3), original: rawInput, method: 'تجريد الزيادة الطرفية' };
+      }
+
+      if (word.length === 5) {
+        // مَفْعُول (مثل: مكتوب)
+        if (word[0] === 'م' && word[3] === 'و') {
+          return { root: word[1] + word[2] + word[4], original: rawInput, method: 'وزن مَفْعُول' };
+        }
+        // اِفْتَعَل (مثل: اجتمع، انتصر)
+        if (['ا', 'إ'].includes(word[0]) && word[2] === 'ت') {
+          return { root: word[1] + word[3] + word[4], original: rawInput, method: 'وزن اِفْتَعَل' };
+        }
+        // اِنْفَعَل (مثل: انكسر)
+        if (['ا', 'إ'].includes(word[0]) && word[1] === 'ن') {
+          return { root: word[2] + word[3] + word[4], original: rawInput, method: 'وزن اِنْفَعَل' };
+        }
+        // تَفْعِيل (مثل: تسليم، تعليم)
+        if (word[0] === 'ت' && word[3] === 'ي') {
+          return { root: word[1] + word[2] + word[4], original: rawInput, method: 'وزن تَفْعِيل' };
+        }
+        // مِفْعَال (مثل: مفتاح)
+        if (word[0] === 'م' && word[3] === 'ا') {
+          return { root: word[1] + word[2] + word[4], original: rawInput, method: 'وزن مِفْعَال' };
+        }
+      }
+
+      if (word.length >= 6) {
+        // اِسْتَفْعَل (مثل: استعلم، استخرج)
+        if (word.startsWith('است') || word.startsWith('إست') || word.startsWith('مست')) {
+          return { root: word.slice(3, 6), original: rawInput, method: 'وزن اِسْتَفْعَل / مُسْتَفْعِل' };
+        }
+      }
+
+      // استخلاص الحروف الأصلية الثلاثة في حال بقاء أكثر من 3 حروف
+      const noWeak = word.split('').filter((ch, idx) => idx === 0 || !['ا', 'و', 'ي', 'م', 'ت'].includes(ch));
+      if (noWeak.length >= 3) {
+        return { root: noWeak.slice(0, 3).join(''), original: rawInput, method: 'ترشيح الصوامت الجذرية' };
+      }
+
+      return { root: word.slice(0, 3), original: rawInput, method: 'استخلاص ثلاثي' };
+    }
+
+    // حساب المعادلة الحاكمة والقوانين الأربعة
+    function analyzeRoot(rootStr) {
+      const chars = rootStr.split('');
+      const s1 = SYMBOLS[chars[0]] || SYMBOLS['ك'];
+      const s2 = SYMBOLS[chars[1]] || SYMBOLS['ت'];
+      const s3 = SYMBOLS[chars[2]] || SYMBOLS['ب'];
+
+      // القانون الأول: معامل التحول الفيزيائي (α) بين الحاجز (B - الحاء) والامتداد (E - الراء)
+      const codes = [s1.code, s2.code, s3.code];
+      const idxB = codes.indexOf('B');
+      const idxE = codes.indexOf('E');
+
+      let alpha = null;
+      let alphaLabel = '';
+      let alphaClass = 'alpha-zero';
+      let formula = `W = f(${s1.code} ⊕ ${s2.code} ⊕ ${s3.code})`;
+
+      if (idxB !== -1 && idxE !== -1) {
+        if (idxE < idxB) {
+          alpha = '+1';
+          alphaLabel = 'α = +1 : حالة الانفتاح والتدفق الحر (الامتداد سبق الحاجز)';
+          alphaClass = 'alpha-pos';
+          formula = `W = f(${s1.code} ⊕ ${s2.code} ⊕ [+1 · ${s3.code}])`;
+        } else if (idxB === 0 && idxE > 0) {
+          alpha = '-1';
+          alphaLabel = 'α = -1 : حالة الانحباس والتجميد (تصدّر الحاجز B)';
+          alphaClass = 'alpha-neg';
+          formula = `W = f(${s1.code} ⊕ ${s2.code} ⊕ [-1 · ${s3.code}])`;
+        }
+      } else if (idxB === 0 && s2.code === s3.code) {
+        alpha = '0';
+        alphaLabel = 'α = 0 : حالة الاحتكاك الحراري والغليان (التصاق الحاجز بالمادة)';
+        alphaClass = 'alpha-zero';
+        formula = `W = f(${s1.code} ⊕ ${s2.code} ⊕ [0 · ${s3.code}])`;
+      } else if (idxE !== -1 && idxB === -1) {
+        alpha = '+1';
+        alphaLabel = 'α = +1 : تدفق وامتداد حر دون حاجز (غياب B)';
+        alphaClass = 'alpha-pos';
+        formula = `W = f(${s1.code} ⊕ ${s2.code} ⊕ [+1 · ${s3.code}])`;
+      } else {
+        alphaLabel = 'تفاعل هندسي قياسي (W = f(X ⊕ Y ⊕ Z))';
+        alphaClass = 'alpha-zero';
+      }
+
+      // القانون الثاني: قانون الترتيب والحجم (تقديم الحاء B على الباء C)
+      let lawNote = '';
+      if (s1.code === 'B' && s2.code === 'C') {
+        lawNote = '⚖️ القانون الثاني (الترتيب والحجم): تقديم الحاجز (ح) على الاحتواء (ب) يؤدي إلى تقليص الحجم وزيادة التركيز (كما في: بَحَرَ مقابل حَبَرَ).';
+      } else if (s1.code === 'C' && s2.code === 'B') {
+        lawNote = '⚖️ القانون الثاني (الترتيب والحجم): تقديم الاحتواء (ب) على الحاجز (ح) يوسّع الحيز والامتداد المادي (كما في: بَحَرَ).';
+      }
+
+      // القانون الثالث: التضاد المتجهي
+      if (codes.includes('Jg') || codes.includes('Sh')) {
+        const vec = codes.includes('Jg') ? 'الجيم (Jg = الرفع والجمع)' : 'الشين (Sh = التفريق والتشعب)';
+        lawNote += (lawNote ? ' | ' : '') + `🧭 القانون الثالث (التضاد المتجهي): يتضمن الجذر متجه ${vec}.`;
+      }
+      if (codes.includes('Tp') || codes.includes('Zv')) {
+        const vec = codes.includes('Tp') ? 'الطاء (Tp = الإحاطة الشاملة)' : 'الزاي (Zv = البتر والقطع الحاد)';
+        lawNote += (lawNote ? ' | ' : '') + `🧭 القانون الثالث (التضاد المتجهي): يتضمن الجذر متجه ${vec}.`;
+      }
+
+      // القانون الرابع: مؤثرات الطاقة والمد (Ao, Wc, Yd)
+      const mods = [];
+      if (codes.includes('Ao')) mods.push('الألف (Ao) ترفع الطاقة عمودياً');
+      if (codes.includes('Wc')) mods.push('الواو (Wc) تدوّرها وتربطها');
+      if (codes.includes('Yd')) mods.push('الياء (Yd) تمدّها وتخصصها أفقياً');
+      if (mods.length > 0) {
+        lawNote += (lawNote ? ' | ' : '') + `⚡ القانون الرابع (مؤثرات المد): ${mods.join('، ')}.`;
+      }
+
+      // تركيب الجملة الدلالية بلغة عربية سلسة
+      const synthesis = `ينطلق الحدث من (${s1.x}) عبر (${s1.name})، ثم يُعالج بواسطة (${s2.y}) عبر (${s2.name})، ليصل في النهاية إلى (${s3.z}) عبر (${s3.name}).`;
+
+      return {
+        chars,
+        s1, s2, s3,
+        formula,
+        alphaLabel,
+        alphaClass,
+        lawNote,
+        synthesis
+      };
+    }
+
+    function renderAnalysis(inputWord) {
+      const { root, original, method } = extractTrilateralRoot(inputWord);
+      const res = analyzeRoot(root);
+
+      document.getElementById('extractedRoot').textContent = res.chars.join(' - ');
+      const isDirect = original.replace(/[ً-ٰٟـ]/g, '').trim() === root;
+      document.getElementById('stemStatus').textContent = isDirect ? 'الجذر الثلاثي المدخل:' : 'الجذر الثلاثي المستخرج تلقائياً:';
+      document.getElementById('stemDetail').textContent = isDirect
+        ? `تم تحليل الجذر المباشر (${root}) وفق المصفوفة الكبرى.`
+        : `الكلمة المدخلة: "${original}" ← الآلية الصرفية: ${method}.`;
+
+      document.getElementById('formulaDisplay').textContent = res.formula;
+      const alphaEl = document.getElementById('alphaBadge');
+      alphaEl.textContent = res.alphaLabel;
+      alphaEl.className = `alpha-pill ${res.alphaClass}`;
+
+      document.getElementById('synthesisText').textContent = res.synthesis;
+
+      const lawEl = document.getElementById('lawAlert');
+      if (res.lawNote) {
+        lawEl.style.display = 'block';
+        lawEl.textContent = res.lawNote;
+      } else {
+        lawEl.style.display = 'none';
+      }
+
+      // تعبئة بطاقات المواقع الثلاثة
+      document.getElementById('symX').textContent = res.s1.code;
+      document.getElementById('letX').textContent = `${res.s1.name} (${res.s1.pic})`;
+      document.getElementById('meanX').textContent = res.s1.x;
+
+      document.getElementById('symY').textContent = res.s2.code;
+      document.getElementById('letY').textContent = `${res.s2.name} (${res.s2.pic})`;
+      document.getElementById('meanY').textContent = res.s2.y;
+
+      document.getElementById('symZ').textContent = res.s3.code;
+      document.getElementById('letZ').textContent = `${res.s3.name} (${res.s3.pic})`;
+      document.getElementById('meanZ').textContent = res.s3.z;
+
+      // تحديث الحالة النشطة للأمثلة
+      document.querySelectorAll('.chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.word === inputWord.trim());
+      });
+    }
+
+    // بناء قائمة المصفوفة الكبرى الـ 22
+    function populateMatrix() {
+      const container = document.getElementById('matrixList');
+      const seen = new Set();
+      Object.values(SYMBOLS).forEach(item => {
+        if (seen.has(item.num)) return;
+        seen.add(item.num);
+        const div = document.createElement('div');
+        div.className = 'matrix-item';
+        div.innerHTML = `
+          <div class="matrix-item-head">
+            <span>${item.num}. ${item.name} (${item.pic})</span>
+            <span style="direction:ltr;font-family:monospace;">${item.code} • ${item.base}</span>
+          </div>
+          <div><strong>X:</strong> ${item.x} | <strong>Y:</strong> ${item.y} | <strong>Z:</strong> ${item.z}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function getShareText() {
+      const root = document.getElementById('extractedRoot').textContent;
+      const formula = document.getElementById('formulaDisplay').textContent;
+      const synth = document.getElementById('synthesisText').textContent;
+      return `تحليل الجذر (${root}) عبر محرك التوليد الدلالي المزدوج:
+المعادلة: ${formula}
+المعنى الهندسي: ${synth}`;
+    }
+
+    document.getElementById('analyzeBtn').addEventListener('click', () => {
+      renderAnalysis(document.getElementById('wordInput').value);
+    });
+
+    document.getElementById('wordInput').addEventListener('input', (e) => {
+      renderAnalysis(e.target.value);
+    });
+
+    document.querySelectorAll('.chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const w = btn.dataset.word;
+        document.getElementById('wordInput').value = w;
+        renderAnalysis(w);
+      });
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      navigator.clipboard.writeText(getShareText()).then(() => showToast('تم نسخ التحليل إلى الحافظة!'));
+    });
+
+    document.getElementById('shareBtn').addEventListener('click', () => {
+      const text = getShareText();
+      if (navigator.share) {
+        navigator.share({ title: 'محرك التوليد الدلالي المزدوج', text });
+      } else {
+        navigator.clipboard.writeText(text).then(() => showToast('تم نسخ النص للمشاركة!'));
+      }
+    });
+
+    populateMatrix();
+    renderAnalysis('مكتبة');
+  </script>
+</body>
+</html>
