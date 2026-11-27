@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مُكتشف الجذور الرمزية</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--bg:#f7f3eb;--card:#fff;--pri:#1e3a5f;--acc:#c59b27;--txt:#2c3e50;--brd:#dcd3c1}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--txt);margin:0;padding:15px;display:flex;flex-direction:column;align-items:center}
+header{text-align:center;margin-bottom:10px}
+h1{color:var(--pri);margin:0;font-size:1.5rem}
+.sub{color:#666;font-size:.88rem;margin:4px 0}
+.status{font-size:.78rem;background:#e8e1d1;color:var(--pri);padding:5px 14px;border-radius:15px;margin-bottom:14px;font-weight:700;text-align:center}
+.slots{display:flex;gap:10px;margin-bottom:14px;background:#ede6d6;padding:14px;border-radius:16px;border:2px dashed var(--acc)}
+.slot{width:88px;height:115px;background:rgba(255,255,255,.8);border:2px solid var(--brd);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;text-align:center}
+.slot.filled{background:var(--card);border-color:var(--pri)}
+.num{position:absolute;top:4px;right:7px;font-size:.7rem;color:#999}
+.btns{display:flex;gap:10px;margin-bottom:18px}
+button{font-family:'Cairo',sans-serif;padding:9px 20px;border:none;border-radius:8px;font-size:.95rem;font-weight:600;cursor:pointer}
+.b-go{background:var(--pri);color:#fff}
+.b-go:disabled{background:#a0b0c0}
+.b-clr{background:#e0d8c8;color:var(--txt)}
+.res{width:100%;max-width:600px;background:var(--card);border-radius:16px;padding:18px;margin-bottom:20px;box-shadow:0 6px 18px rgba(0,0,0,.06);border-top:5px solid var(--acc);display:none;box-sizing:border-box}
+.r-title{font-family:'Amiri',serif;font-size:1.9rem;color:var(--pri);text-align:center;margin:0 0 10px}
+.sec{margin-bottom:10px;padding:10px;background:#f9f7f2;border-radius:8px;font-size:.9rem;line-height:1.6}
+.sec h3{margin:0 0 4px;font-size:.92rem;color:var(--acc)}
+.filter{width:100%;max-width:400px;padding:9px 15px;border:2px solid var(--brd);border-radius:25px;font-family:'Cairo',sans-serif;font-size:.9rem;margin-bottom:14px;outline:none;box-sizing:border-box}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:9px;width:100%;max-width:750px}
+.card{background:var(--card);border:2px solid var(--brd);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 4px;cursor:pointer;height:118px;user-select:none}
+.c-em{font-size:1.8rem}
+.c-nm{font-size:.66rem;color:#555;text-align:center;line-height:1.2}
+.c-lt{font-family:'Amiri',serif;font-size:1.25rem;font-weight:700;color:var(--pri);background:#f0ebe1;width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<header>
+<h1>مُكتشف الجذور الرمزية</h1>
+<p class="sub">اختر 3 رموز لتكوين الجذر واستكشاف المعجم</p>
+</header>
+<div class="status" id="dbStatus">جاري الاتصال بالمعجم...</div>
+<div class="slots">
+<div class="slot" onclick="rem(0)" id="s0"><span class="num">1</span><span>الرمز 1</span></div>
+<div class="slot" onclick="rem(1)" id="s1"><span class="num">2</span><span>الرمز 2</span></div>
+<div class="slot" onclick="rem(2)" id="s2"><span class="num">3</span><span>الرمز 3</span></div>
+</div>
+<div class="btns">
+<button class="b-go" id="goBtn" onclick="findRoot()" disabled>ابحث في المعجم</button>
+<button class="b-clr" onclick="clr()">إفراغ</button>
+</div>
+<div class="res" id="resBox">
+<h2 class="r-title" id="rTitle"></h2>
+<div class="sec"><h3>📖 المعنى المعجمي:</h3><p id="rLex"></p></div>
+<div class="sec"><h3>👁️ التقاء الصورة بالمعنى:</h3><p id="rVis"></p></div>
+</div>
+<input type="text" class="filter" id="qIn" onkeyup="flt()" placeholder="🔍 ابحث عن حرف أو رمز...">
+<div class="deck" id="deck"></div>
+
+<script>
+const SHEET_ID = '10YtH-fGIumx6szhiBexYo_go37MNjf-NfUX6YG2mThw';
+const SHEET_URL = 'https://' + '://google.com' + SHEET_ID + '/gviz/tq?tqx=out:csv';
+
+const symbols = [
+{l:'أ',e:'🐂',n:'رأس ثور',v:'الأولية، القوة، والقيادة'},
+{l:'ب',e:'⛺',n:'بيت / مأوى',v:'الاحتواء، الدخول، والاستقرار'},
+{l:'ت',e:'❌',n:'علامة / وسم',v:'التحديد، الأثر، والختم'},
+{l:'ث',e:'🌱',n:'نبت / انتشار',v:'الكثرة، البث، والتشعب'},
+{l:'ج',e:'🐪',n:'جمل / سنام',v:'التجمع، العلو، والحمل'},
+{l:'ح',e:'🧱',n:'حائط / محيط',v:'الإحاطة، الحماية، والحدود'},
+{l:'خ',e:'🕳️',n:'ثقب / نفاذ',v:'الخروج، الاختراق، والفراغ'},
+{l:'د',e:'🚪',n:'باب / مدخل',v:'الولوج، الانفتاح، والعبور'},
+{l:'ذ',e:'🗡️',n:'نصل / حدة',v:'القطع، النفاذ، والسرعة'},
+{l:'ر',e:'🧭',n:'رأس / مسار',v:'التوجه، الحركة، والتقدم'},
+{l:'ز',e:'⚡',n:'انزلاق / بريق',v:'الاندفاع، اللمعان، والحركة السريعة'},
+{l:'س',e:'🪚',n:'أسنان / مسنن',v:'التدرج، الامتداد، والتلاحم'},
+{l:'ش',e:'🌿',n:'شجرة / تفرع',v:'التشعب، الانتشار، والتداخل'},
+{l:'ص',e:'🎯',n:'صيد / إصابة',v:'التركيز، القصد، والثبات'},
+{l:'ض',e:'🗜️',n:'ضغط / انطباق',v:'الشدة، التلاصق، والانضمام'},
+{l:'ط',e:'🛞',n:'إطار / دوران',v:'الطواف، الإحاطة، والاستدارة'},
+{l:'ظ',e:'⛱️',n:'ظل / غطاء',v:'الحجب، الظهور من خلف، والحماية'},
+{l:'ع',e:'👁️',n:'عين مفتوحة',v:'الإبصار، الوضوح، والظهور'},
+{l:'غ',e:'😌',n:'عين مغلقة',v:'الخفاء، الستر، والانغماس'},
+{l:'ف',e:'👄',n:'فم / فجوة',v:'الانفراج، البوح، والانطلاق'},
+{l:'ق',e:'🏹',n:'قوس / مركز',v:'العمق، القوة، والاستقرار'},
+{l:'ك',e:'✋',n:'كف / قبضة',v:'الإمساك، التشابه، والاحتواء'},
+{l:'ل',e:'🔗',n:'رابط / لسان',v:'التعلق، الاتصال، والالتفاف'},
+{l:'م',e:'🌊',n:'ماء / امتلاء',v:'الاحتواء، التجمع، والكمال'},
+{l:'ن',e:'🐋',n:'حوت / عمق',v:'الباطن، الاستقرار في العمق، والامتداد'},
+{l:'هـ',e:'🌬️',n:'هواء / تنفس',v:'الخفة، الاندفاع الداخلي، والهدوء'},
+{l:'و',e:'🪝',n:'خطاف / وتد',v:'الربط، الوصل، والتثبيت'},
+{l:'ي',e:'🛠️',n:'يد / أداة',v:'الفعل، القدرة، والصناعة'}
+];
+
+let db = {
+'علم':{r:'ع - ل - م',l:'إدراك الشيء بحقيقته، وهو نقيض الجهل.',v:'العين المفتوحة (الإبصار) + الرابط (التعلق) + الامتلاء (إحاطة العقل بالمعنى).'},
+'غمر':{r:'غ - م - ر',l:'غَمَرَ الماءُ الشيءَ أي علاه وستره وغطاه بالكامل.',v:'العين المغلقة (الستر) + الماء (الكثرة) + المسار (الامتداد).'},
+'عبر':{r:'ع - ب - ر',l:'عَبَرَ النهر: قطعه من جانب إلى جانب.',v:'العين المفتوحة (النظر للضفة) + البيت (الانتقال) + المسار (الحركة).'},
+'غلب':{r:'غ - ل - ب',l:'قَهَرَ واستولى على الشيء بقوة.',v:'العين المغلقة (الإطباق) + الرابط (الشد) + البيت (الاحتواء الكامل).'},
+'بحر':{r:'ب - ح - ر',l:'الماء الكثير الملح، وكل مكان واسع جامع للماء.',v:'البيت/الوعاء الكبير + الحائط/المحيط + المسار/الامتداد الواسع.'},
+'فتح':{r:'ف - ت - ح',l:'نقيض الإغلاق، وهو إزالة ا��حاجز والبيان.',v:'الفم (الانفراج) + العلامة (تحديد الموضع) + الحائط (الحدود).'},
+'كتب':{r:'ك - ت - ب',l:'الجمع والشد والخط بالقلم.',v:'الكف (القبضة) + العلامة (الأثر) + البيت (الصفحة الحافظة).'}
+};
+
+let sel = [null,null,null];
+
+async function loadSheet(){
+const st = document.getElementById('dbStatus');
+try{
+const res = await fetch(SHEET_URL);
+const txt = await res.text();
+const rows = txt.split('\n').slice(1);
+rows.forEach(row=>{
+const c = row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+if(c.length>=4){
+const cl = s => s.replace(/^"|"$/g,'').replace(/""/g,'"').trim();
+const w = cl(c.at(0));
+if(w) db[w] = {r:cl(c.at(1)),l:cl(c.at(2)),v:cl(c.at(3))};
+}
+});
+st.style.background='#d4edda';st.style.color='#155724';
+st.innerText='✅ متصل بـ Google Sheets ('+Object.keys(db).length+' جذراً متاحاً)';
+}catch(e){
+st.innerText='📚 يعمل بالمعجم المدمج ('+Object.keys(db).length+' جذور)';
+}
+}
+
+function draw(list=symbols){
+const d=document.getElementById('deck');d.innerHTML='';
+list.forEach(x=>{
+const el=document.createElement('div');el.className='card';
+el.innerHTML='<div class="c-em">'+x.e+'</div><div class="c-nm">'+x.n+'</div><div class="c-lt">'+x.l+'</div>';
+el.onclick=()=>pick(x);d.appendChild(el);
+});
+}
+
+function flt(){
+const q=document.getElementById('qIn').value.trim();
+draw(symbols.filter(x=>x.l.includes(q)||x.n.includes(q)));
+}
+
+function pick(x){
+const i=sel.indexOf(null);
+if(i!==-1){sel[i]=x;upd();}
+}
+
+function rem(i){
+if(sel[i]){sel[i]=null;document.getElementById('resBox').style.display='none';upd();}
+}
+
+function clr(){
+sel=[null,null,null];document.getElementById('resBox').style.display='none';upd();
+}
+
+function upd(){
+let cnt=0;
+for(let i=0;i<3;i++){
+const el=document.getElementById('s'+i),c=sel[i];
+if(c){
+cnt++;el.classList.add('filled');
+el.innerHTML='<span class="num">'+(i+1)+'</span><div style="font-size:1.6rem">'+c.e+'</div><div style="font-size:.62rem;color:#555">'+c.n+'</div><div style="font-family:Amiri,serif;font-size:1.25rem;font-weight:700;color:var(--pri)">'+c.l+'</div>';
+}else{
+el.classList.remove('filled');
+el.innerHTML='<span class="num">'+(i+1)+'</span><span style="font-size:.8rem;color:#888">الرمز '+(i+1)+'</span>';
+}
+}
+document.getElementById('goBtn').disabled=(cnt!==3);
+}
+
+function findRoot(){
+const w=sel.map(c=>c.l).join(''),box=document.getElementById('resBox'),it=db[w];
+if(it){
+document.getElementById('rTitle').innerText=it.r;
+document.getElementById('rLex').innerText=it.l;
+document.getElementById('rVis').innerText=it.v;
+}else{
+const c0=sel.at(0),c1=sel.at(1),c2=sel.at(2);
+document.getElementById('rTitle').innerText=sel.map(c=>c.l).join(' - ');
+document.getElementById('rLex').innerText='جذر غير مسجل بعد، استنتج معناه من التقاء رموزه:';
+document.getElementById('rVis').innerText='1- ('+c0.n+'): '+c0.v+'\n2- ('+c1.n+'): '+c1.v+'\n3- ('+c2.n+'): '+c2.v;
+}
+box.style.display='block';box.scrollIntoView({behavior:'smooth'});
+}
+
+draw();loadSheet();
+</script>
+</body>
+</html>
