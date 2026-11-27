@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this theoretical framework or software in your research, please cite it using these metadata."
+type: software
+title: "Dual Semantic Generation Model (Visual-Phonetic) for Triliteral Roots: Bilingual Computational Engine"
+version: 5.0.0
+date-released: 2026-11-27
+authors:
+  - family-names: "Harraf"
+    given-names: "Abdelmajid"
+repository-code: "https://github.com/abdelmajid1975/dual-semantic-engine"
+url: "https://abdelmajid1975.github.io/dual-semantic-engine/"
+license: MIT
+keywords:
+  - computational-linguistics
+  - semitic-languages
+  - arabic-morphology
+  - triliteral-roots
+  - semantic-modeling
+  - cognitive-linguistics
+abstract: "A bilingual (English/Arabic) computational linguistics engine implementing the Dual Semantic Generation Model (Visual-Phonetic) v5 across 28 symbols (22 core Semitic pictographs and 6 phonetic-visual modulated Arabic derivatives)."
