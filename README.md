@@ -5,6 +5,7 @@
 تطبيق ويب تعليمي وتفاعلي مزدوج اللغة (العربية / الإنجليزية) يتيح استكشاف أسرار الجذور الثلاثية في اللغة العربية من خلال ربط كل حرف عربي بأصله التصويري ودلالته الرمزية القديمة، ومقارنة التقاء هذه الرموز بالمعنى المعجمي.
 
 🔗 **[جرّب التطبيق مباشرة من هنا (Live Demo)](https://github.io)**
+
 [📄 تحميل الوثيقة التوضيحية - Visual Semantic Manifesto (PDF)](./Visual_Semantic_Manifesto_v5_EN%20(1).pdf)
 
 
@@ -33,6 +34,8 @@
 **Symbolic Root Explorer** is an interactive, bilingual (Arabic / English) web application designed to explore the semantic depth of trilateral Arabic roots. By connecting each of the 28 Arabic letters to its ancient pictographic and symbolic origin, the tool demonstrates how the visual fusion of three symbols converges with the lexical meaning of a root.
 
 🔗 **[Launch Live Application](https://github.io)**
+
+[📄 Read the Visual Semantic Manifesto (PDF)](./Visual_Semantic_Manifesto_v5_EN%20(1).pdf)
 
 ### Key Capabilities
 * **Symbolic Letter Deck:** Interactive cards mapping all 28 Arabic letters to their visual archetypes and core semantic traits.
