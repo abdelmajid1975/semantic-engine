@@ -126,6 +126,7 @@ let db={
   'ضرب':{r:'ض - ر - ب',l:{ar:'إيقاع الشيء بالشيء بقوة وصدمة مباشرة.',en:'Striking one thing against another with direct force and contact.'},v:{ar:'النواة المتصلة (ضـر: الشدة والتلاصق) + الباء المنفصلة (مُخصِّص الاحتواء والمباشرة).',en:'Connected core (ضـر: forceful impact) + Isolated Ba (post-posed specifier of direct contact).'}},
   'غمر':{r:'غ - م - ر',l:{ar:'غَمَرَ الماءُ الشيءَ أي علاه وستره وغطاه بالكامل.',en:'Water rising over something, completely covering and submerging it.'},v:{ar:'العين المغلقة (الستر) + الماء (الكثرة) + المسار (الامتداد).',en:'Closed Eye (covering) + Water (abundance) + Path (extension).'}},
   'عبر':{r:'ع - ب - ر',l:{ar:'عَبَرَ النهر: قطعه من جانب إلى جانب.',en:'To cross a river or pass from one side to another.'},v:{ar:'العين المفتوحة (النظر للضفة) + البيت (الانتقال) + المسار (الحركة).',en:'Open Eye (looking across) + House (transition) + Path (movement).'}},
+};
 function analyzeGeometry(c0,c1,c2){
 const d0=Boolean(nonConnectors[c0.l]),d1=Boolean(nonConnectors[c1.l]),isGem=(c1.l===c2.l);
 let pattern='',core='',role='';
