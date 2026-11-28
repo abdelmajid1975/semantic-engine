@@ -66,8 +66,8 @@ const SHEET_URL='https://google.com';
 let lang=localStorage.getItem('root_app_lang')||'ar',sheetConnected=false,sel=[null,null,null];
 
 const ui={
-  ar:{btn:'English',title:'مُكتشف الجذور الرمزية',sub:'اختر 3 رموز لتكوين الجذر واستكشاف المعجم',connected:n=>`✅ متصل بـ Google Sheets (${n} جذراً متاحاً)`,offline:n=>`📚 يعمل بالمعجم المدمج (${n} جذور)`,slot:i=>`الرمز ${i}`,go:'ابحث في المعجم',clr:'إفراغ',hLex:'📖 المعنى المعجمي:',hVis:'👁️ التقاء الصورة بالمعنى:',placeholder:'🔍 ابحث عن حرف أو رمز...',notFound:'جذر غير مسجل بعد، استنتج معناه من التقاء رموزه:',footer:'© 2026 عبد المجيد حراف (Abdelmajid Harraf). جميع الحقوق محفوظة.'},
-  en:{btn:'العربية',title:'Symbolic Root Explorer',sub:'Select 3 symbols to form a root and explore the lexicon',connected:n=>`✅ Connected to Google Sheets (${n} roots available)`,offline:n=>`📚 Powered by built-in lexicon (${n} roots)`,slot:i=>`Symbol ${i}`,go:'Search Lexicon',clr:'Clear',hLex:'📖 Lexical Meaning:',hVis:'👁️ Image & Meaning Fusion:',placeholder:'🔍 Search for a letter or symbol...',notFound:'Root not registered yet; deduce its meaning from the fusion of its symbols:',footer:'© 2026 Abdelmajid Harraf. All rights reserved.'}
+  ar:{btn:'English',title:'مُكتشف الجذور الرمزية',sub:'اختر 3 رموز لتكوين الجذر واستكشاف المعجم',connected:n=>`✅ متصل بـ Google Sheets (${n} جذراً متاحاً)`,offline:n=>`📚 يعمل بالمعجم المدمج (${n} جذور) + Wiktionary`,slot:i=>`الرمز ${i}`,go:'ابحث في المعجم',clr:'إفراغ',hLex:'📖 المعنى المعجمي:',hVis:'👁️ التقاء الصورة بالمعنى:',placeholder:'🔍 ابحث عن حرف أو رمز...',searching:'⏳ جاري البحث في المعجم الإلكتروني (Wiktionary)...',notFound:'جذر غير مسجل في المعجم، استنتج معناه من التقاء رموزه:',footer:'© 2026 عبد المجيد حراف (Abdelmajid Harraf). جميع الحقوق محفوظة.'},
+  en:{btn:'العربية',title:'Symbolic Root Explorer',sub:'Select 3 symbols to form a root and explore the lexicon',connected:n=>`✅ Connected to Google Sheets (${n} roots available)`,offline:n=>`📚 Built-in lexicon (${n} roots) + Wiktionary`,slot:i=>`Symbol ${i}`,go:'Search Lexicon',clr:'Clear',hLex:'📖 Lexical Meaning:',hVis:'👁️ Image & Meaning Fusion:',placeholder:'🔍 Search for a letter or symbol...',searching:'⏳ Searching online lexicon (Wiktionary)...',notFound:'Root not found in lexicon; deduce its meaning from the fusion of its symbols:',footer:'© 2026 Abdelmajid Harraf. All rights reserved.'}
 };
 
 const symbols=[
@@ -122,8 +122,8 @@ async function loadSheet(){
     rows.forEach(row=>{
       const c=row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
       if(c.length>=4){
-        const cl=s=>(s||'').replace(/^"|"$/g,'').replace(/""/g,'"').trim(),w=cl(c);
-        if(w)db[w]={r:cl(c),l:{ar:cl(c),en:cl(c)||cl(c)},v:{ar:cl(c),en:cl(c)||cl(c)}};
+        const cl=s=>(s||'').replace(/^"|"$/g,'').replace(/""/g,'"').trim(),w=cl(c[0]);
+        if(w)db[w]={r:cl(c[1]),l:{ar:cl(c[2]),en:cl(c[4])||cl(c[2])},v:{ar:cl(c[3]),en:cl(c[5])||cl(c[3])}};
       }
     });
     sheetConnected=true;st.style.background='#d4edda';st.style.color='#155724';
@@ -164,19 +164,29 @@ function upd(){
   document.getElementById('goBtn').disabled=(cnt!==3);
 }
 
-function findRoot(){
-  const w=sel.map(c=>c.l).join(''),box=document.getElementById('resBox'),it=db[w];
-  if(it){
-    document.getElementById('rTitle').innerText=it.r;
-    document.getElementById('rLex').innerText=it.l[lang];
-    document.getElementById('rVis').innerText=it.v[lang];
-  }else{
-    const c0=sel[0],c1=sel[1],c2=sel[2];
-    document.getElementById('rTitle').innerText=sel.map(c=>c.l).join(' - ');
-    document.getElementById('rLex').innerText=ui[lang].notFound;
-    document.getElementById('rVis').innerText='1- ('+c0.n[lang]+'): '+c0.v[lang]+'\n2- ('+c1.n[lang]+'): '+c1.v[lang]+'\n3- ('+c2.n[lang]+'): '+c2.v[lang];
-  }
+async function findRoot(){
+  const cleanWord=sel.map(c=>c.l==='هـ'?'ه':c.l).join('');
+  const rawWord=sel.map(c=>c.l).join('');
+  const box=document.getElementById('resBox'),rTitle=document.getElementById('rTitle'),rLex=document.getElementById('rLex'),rVis=document.getElementById('rVis');
+  const it=db[rawWord]||db[cleanWord];
   box.style.display='block';box.scrollIntoView({behavior:'smooth'});
+  if(it){
+    rTitle.innerText=it.r;rLex.innerText=it.l[lang];rVis.innerText=it.v[lang];return;
+  }
+  const c0=sel[0],c1=sel[1],c2=sel[2];
+  rTitle.innerText=sel.map(c=>c.l).join(' - ');
+  rLex.innerText=ui[lang].searching;
+  rVis.innerText='1- ('+c0.n[lang]+'): '+c0.v[lang]+'\n2- ('+c1.n[lang]+'): '+c1.v[lang]+'\n3- ('+c2.n[lang]+'): '+c2.v[lang];
+  try{
+    const wikiDomain=lang==='ar'?'ar.wiktionary.org':'en.wiktionary.org';
+    const url=`https://${wikiDomain}/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&titles=${encodeURIComponent(cleanWord)}&format=json&origin=*`;
+    const res=await fetch(url),data=await res.json(),pages=data.query.pages,pageId=Object.keys(pages)[0];
+    if(pageId!=='-1'&&pages[pageId].extract){
+      let meaning=pages[pageId].extract.split('\n').filter(line=>line.trim().length>10).slice(0,2).join(' — ');
+      if(meaning.length>320)meaning=meaning.substring(0,320)+'...';
+      rLex.innerText='🌐 '+meaning;
+    }else{rLex.innerText=ui[lang].notFound;}
+  }catch(e){rLex.innerText=ui[lang].notFound;}
 }
 
 function applyLang(){
