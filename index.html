@@ -8,7 +8,7 @@
 <style>
 :root{--bg:#f7f3eb;--card:#fff;--pri:#1e3a5f;--acc:#c59b27;--txt:#2c3e50;--brd:#dcd3c1}
 body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--txt);margin:0;padding:15px;display:flex;flex-direction:column;align-items:center}
-.top-bar{width:100%;max-width:750px;display:flex;justify-content:flex-end;margin-bottom:5px}
+.top-bar{width:100%;max-width:750px;display:flex;justify-content:flex-end;gap:8px;margin-bottom:5px}
 .lang-btn{background:var(--card);color:var(--pri);border:2px solid var(--brd);padding:4px 14px;border-radius:20px;font-size:.82rem;font-weight:700;cursor:pointer}
 header{text-align:center;margin-bottom:10px}
 h1{color:var(--pri);margin:0;font-size:1.5rem}
@@ -37,7 +37,10 @@ footer{margin-top:25px;padding:12px;text-align:center;font-size:.78rem;color:#77
 </style>
 </head>
 <body>
-<div class="top-bar"><button class="lang-btn" id="langBtn" onclick="toggleLang()">English</button></div>
+<div class="top-bar">
+  <button class="lang-btn" id="shareBtn" onclick="shareApp()">📤 مشاركة</button>
+  <button class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
+</div>
 <header>
   <h1 id="appTitle">مُكتشف الجذور الرمزية</h1>
   <p class="sub" id="appSub">اختر 3 رموز لتكوين الجذر واستكشاف المعجم</p>
@@ -66,8 +69,8 @@ const SHEET_URL='https://google.com';
 let lang=localStorage.getItem('root_app_lang')||'ar',sheetConnected=false,sel=[null,null,null];
 
 const ui={
-  ar:{btn:'English',title:'مُكتشف الجذور الرمزية',sub:'اختر 3 رموز لتكوين الجذر واستكشاف المعجم',connected:n=>`✅ متصل بـ Google Sheets (${n} جذراً متاحاً)`,offline:n=>`📚 يعمل بالمعجم المدمج (${n} جذور) + Wiktionary`,slot:i=>`الرمز ${i}`,go:'ابحث في المعجم',clr:'إفراغ',hLex:'📖 المعنى المعجمي:',hVis:'👁️ التقاء الصورة بالمعنى:',placeholder:'🔍 ابحث عن حرف أو رمز...',searching:'⏳ جاري البحث في المعجم الإلكتروني (Wiktionary)...',notFound:'جذر غير مسجل في المعجم، استنتج معناه من التقاء رموزه:',footer:'© 2026 عبد المجيد حراف (Abdelmajid Harraf). جميع الحقوق محفوظة.'},
-  en:{btn:'العربية',title:'Symbolic Root Explorer',sub:'Select 3 symbols to form a root and explore the lexicon',connected:n=>`✅ Connected to Google Sheets (${n} roots available)`,offline:n=>`📚 Built-in lexicon (${n} roots) + Wiktionary`,slot:i=>`Symbol ${i}`,go:'Search Lexicon',clr:'Clear',hLex:'📖 Lexical Meaning:',hVis:'👁️ Image & Meaning Fusion:',placeholder:'🔍 Search for a letter or symbol...',searching:'⏳ Searching online lexicon (Wiktionary)...',notFound:'Root not found in lexicon; deduce its meaning from the fusion of its symbols:',footer:'© 2026 Abdelmajid Harraf. All rights reserved.'}
+  ar:{share:'📤 مشاركة',btn:'English',title:'مُكتشف الجذور الرمزية',sub:'اختر 3 رموز لتكوين الجذر واستكشاف المعجم',connected:n=>`✅ متصل بـ Google Sheets (${n} جذراً متاحاً)`,offline:n=>`📚 يعمل بالمعجم المدمج (${n} جذور) + Wiktionary`,slot:i=>`الرمز ${i}`,go:'ابحث في المعجم',clr:'إفراغ',hLex:'📖 المعنى المعجمي:',hVis:'👁️ التقاء الصورة بالمعنى:',placeholder:'🔍 ابحث عن حرف أو رمز...',searching:'⏳ جاري البحث في المعجم الإلكتروني (Wiktionary)...',notFound:'جذر غير مسجل في المعجم، استنتج معناه من التقاء رموزه:',footer:'© 2026 عبد المجيد حراف (Abdelmajid Harraf). جميع الحقوق محفوظة.'},
+  en:{share:'📤 Share',btn:'العربية',title:'Symbolic Root Explorer',sub:'Select 3 symbols to form a root and explore the lexicon',connected:n=>`✅ Connected to Google Sheets (${n} roots available)`,offline:n=>`📚 Built-in lexicon (${n} roots) + Wiktionary`,slot:i=>`Symbol ${i}`,go:'Search Lexicon',clr:'Clear',hLex:'📖 Lexical Meaning:',hVis:'👁️ Image & Meaning Fusion:',placeholder:'🔍 Search for a letter or symbol...',searching:'⏳ Searching online lexicon (Wiktionary)...',notFound:'Root not found in lexicon; deduce its meaning from the fusion of its symbols:',footer:'© 2026 Abdelmajid Harraf. All rights reserved.'}
 };
 
 const symbols=[
@@ -193,6 +196,7 @@ async function findRoot(){
 function applyLang(){
   document.documentElement.lang=lang;
   document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.getElementById('shareBtn').innerText=ui[lang].share;
   document.getElementById('langBtn').innerText=ui[lang].btn;
   document.getElementById('appTitle').innerText=ui[lang].title;
   document.getElementById('appSub').innerText=ui[lang].sub;
@@ -210,6 +214,20 @@ function toggleLang(){
   lang=lang==='ar'?'en':'ar';
   localStorage.setItem('root_app_lang',lang);
   applyLang();
+}
+
+async function shareApp(){
+  const shareData={
+    title:ui[lang].title,
+    text:lang==='ar'?'جرّب تطبيق مُكتشف الجذور الرمزية لاستكشاف أسرار الجذور العربية:':'Try Symbolic Root Explorer to discover Arabic root meanings:',
+    url:window.location.href
+  };
+  if(navigator.share){
+    try{await navigator.share(shareData);}catch(e){}
+  }else{
+    navigator.clipboard.writeText(window.location.href);
+    alert(lang==='ar'?'✅ تم نسخ رابط التطبيق بنجاح!':'✅ App link copied to clipboard!');
+  }
 }
 
 applyLang();
