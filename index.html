@@ -8,8 +8,8 @@
 <style>
 :root{--bg:#f7f3eb;--card:#fff;--pri:#1e3a5f;--acc:#c59b27;--txt:#2c3e50;--brd:#dcd3c1}
 body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--txt);margin:0;padding:15px;display:flex;flex-direction:column;align-items:center}
-.top-bar{width:100%;max-width:750px;display:flex;justify-content:flex-end;gap:8px;margin-bottom:5px}
-.lang-btn{background:var(--card);color:var(--pri);border:2px solid var(--brd);padding:4px 14px;border-radius:20px;font-size:.82rem;font-weight:700;cursor:pointer}
+.top-bar{width:100%;max-width:750px;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-bottom:5px}
+.lang-btn{background:var(--card);color:var(--pri);border:2px solid var(--brd);padding:4px 14px;border-radius:20px;font-size:.82rem;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 header{text-align:center;margin-bottom:10px}
 h1{color:var(--pri);margin:0;font-size:1.5rem}
 .sub{color:#666;font-size:.88rem;margin:4px 0}
@@ -38,114 +38,114 @@ footer{margin-top:25px;padding:12px;text-align:center;font-size:.78rem;color:#77
 </head>
 <body>
 <div class="top-bar">
-  <button class="lang-btn" id="shareBtn" onclick="shareApp()">📤 مشاركة</button>
-  <button class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
+<a href="./Visual_Semantic_Manifesto_v5_EN%20(1).pdf" target="_blank" rel="noopener noreferrer" class="lang-btn" id="pdfBtn">📄 الوثيقة (PDF)</a>
+<button class="lang-btn" id="shareBtn" onclick="shareApp()">📤 مشاركة</button>
+<button class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
 </div>
 <header>
-  <h1 id="appTitle">مُكتشف الجذور الرمزية</h1>
-  <p class="sub" id="appSub">اختر 3 رموز لتكوين الجذر واستكشاف المعجم</p>
+<h1 id="appTitle">مُكتشف الجذور الرمزية</h1>
+<p class="sub" id="appSub">اختر 3 رموز لتكوين الجذر واستكشاف المعجم</p>
 </header>
 <div class="status" id="dbStatus">جاري الاتصال بالمعجم...</div>
 <div class="slots" dir="rtl">
-  <div class="slot" onclick="rem(0)" id="s0"><span class="num">1</span><span style="font-size:.8rem;color:#888">الرمز 1</span></div>
-  <div class="slot" onclick="rem(1)" id="s1"><span class="num">2</span><span style="font-size:.8rem;color:#888">الرمز 2</span></div>
-  <div class="slot" onclick="rem(2)" id="s2"><span class="num">3</span><span style="font-size:.8rem;color:#888">الرمز 3</span></div>
+<div class="slot" onclick="rem(0)" id="s0"><span class="num">1</span><span style="font-size:.8rem;color:#888">الرمز 1</span></div>
+<div class="slot" onclick="rem(1)" id="s1"><span class="num">2</span><span style="font-size:.8rem;color:#888">الرمز 2</span></div>
+<div class="slot" onclick="rem(2)" id="s2"><span class="num">3</span><span style="font-size:.8rem;color:#888">الرمز 3</span></div>
 </div>
 <div class="btns">
-  <button class="b-go" id="goBtn" onclick="findRoot()" disabled>ابحث في المعجم</button>
-  <button class="b-clr" id="clrBtn" onclick="clr()">إفراغ</button>
+<button class="b-go" id="goBtn" onclick="findRoot()" disabled>ابحث في المعجم</button>
+<button class="b-clr" id="clrBtn" onclick="clr()">إفراغ</button>
 </div>
 <div class="res" id="resBox">
-  <h2 class="r-title" id="rTitle" dir="rtl"></h2>
-  <div class="sec"><h3 id="hLex">📖 المعنى المعجمي:</h3><p id="rLex"></p></div>
-  <div class="sec"><h3 id="hVis">👁️ التقاء الصورة بالمعنى:</h3><p id="rVis"></p></div>
+<h2 class="r-title" id="rTitle" dir="rtl"></h2>
+<div class="sec"><h3 id="hLex">📖 المعنى المعجمي:</h3><p id="rLex"></p></div>
+<div class="sec"><h3 id="hVis">👁️ التقاء الصورة بالمعنى:</h3><p id="rVis"></p></div>
 </div>
 <input type="text" class="filter" id="qIn" onkeyup="flt()" placeholder="🔍 ابحث عن حرف أو رمز...">
 <div class="deck" id="deck"></div>
 <footer id="footerTxt">© 2026 عبد المجيد حراف (Abdelmajid Harraf). جميع الحقوق محفوظة.</footer>
 <script>
 const SHEET_ID='10YtH-fGIumx6szhiBexYo_go37MNjf-NfUX6YG2mThw';
-const SHEET_URL='https://google.com';
+const SHEET_URL=https://google.com{SHEET_ID}/gviz/tq?tqx=out:csv;
 let lang=localStorage.getItem('root_app_lang')||'ar',sheetConnected=false,sel=[null,null,null];
 
 const ui={
-  ar:{share:'📤 مشاركة',btn:'English',title:'مُكتشف الجذور الرمزية',sub:'اختر 3 رموز لتكوين الجذر واستكشاف المعجم',connected:n=>`✅ متصل بـ Google Sheets (${n} جذراً متاحاً)`,offline:n=>`📚 يعمل بالمعجم المدمج (${n} جذور) + Wiktionary`,slot:i=>`الرمز ${i}`,go:'ابحث في المعجم',clr:'إفراغ',hLex:'📖 المعنى المعجمي:',hVis:'👁️ التقاء الصورة بالمعنى:',placeholder:'🔍 ابحث عن حرف أو رمز...',searching:'⏳ جاري البحث في المعجم الإلكتروني (Wiktionary)...',notFound:'جذر غير مسجل في المعجم، استنتج معناه من التقاء رموزه:',footer:'© 2026 عبد المجيد حراف (Abdelmajid Harraf). جميع الحقوق محفوظة.'},
-  en:{share:'📤 Share',btn:'العربية',title:'Symbolic Root Explorer',sub:'Select 3 symbols to form a root and explore the lexicon',connected:n=>`✅ Connected to Google Sheets (${n} roots available)`,offline:n=>`📚 Built-in lexicon (${n} roots) + Wiktionary`,slot:i=>`Symbol ${i}`,go:'Search Lexicon',clr:'Clear',hLex:'📖 Lexical Meaning:',hVis:'👁️ Image & Meaning Fusion:',placeholder:'🔍 Search for a letter or symbol...',searching:'⏳ Searching online lexicon (Wiktionary)...',notFound:'Root not found in lexicon; deduce its meaning from the fusion of its symbols:',footer:'© 2026 Abdelmajid Harraf. All rights reserved.'}
+ar:{pdf:'📄 الوثيقة (PDF)',share:'📤 مشاركة',btn:'English',title:'مُكتشف الجذور الرمزية',sub:'اختر 3 رموز لتكوين الجذر واستكشاف المعجم',connected:n=>✅ متصل بـ Google Sheets (${n} جذراً متاحاً),offline:n=>📚 يعمل بالمعجم المدمج (${n} جذور) + Wiktionary,slot:i=>الرمز ${i},go:'ابحث في المعجم',clr:'إفراغ',hLex:'📖 المعنى المعجمي:',hVis:'👁️ التقاء الصورة بالمعنى:',placeholder:'🔍 ابحث عن حرف أو رمز...',searching:'⏳ جاري البحث في المعجم الإلكتروني (Wiktionary)...',notFound:'جذر غير مسجل في المعجم، استنتج معناه من التقاء رموزه:',footer:'© 2026 عبد المجيد حراف (Abdelmajid Harraf). جميع الحقوق محفوظة.'}, en:{pdf:'📄 Manifesto (PDF)',share:'📤 Share',btn:'العربية',title:'Symbolic Root Explorer',sub:'Select 3 symbols to form a root and explore the lexicon',connected:n=>✅ Connected to Google Sheets (${n} roots available),offline:n=>📚 Built-in lexicon (${n} roots) + Wiktionary,slot:i=>Symbol ${i},go:'Search Lexicon',clr:'Clear',hLex:'📖 Lexical Meaning:',hVis:'👁️ Image & Meaning Fusion:',placeholder:'🔍 Search for a letter or symbol...',searching:'⏳ Searching online lexicon (Wiktionary)...',notFound:'Root not found in lexicon; deduce its meaning from the fusion of its symbols:',footer:'© 2026 Abdelmajid Harraf. All rights reserved.'}
 };
 
 const symbols=[
-  {l:'أ',e:'🐂',n:{ar:'رأس ثور',en:'Ox head'},v:{ar:'الأولية، القوة، والقيادة',en:'Primacy, strength, and leadership'}},
-  {l:'ب',e:'⛺',n:{ar:'بيت / مأوى',en:'House / Shelter'},v:{ar:'الاحتواء، الدخول، والاستقرار',en:'Containment, entry, and stability'}},
-  {l:'ت',e:'❌',n:{ar:'علامة / وسم',en:'Mark / Brand'},v:{ar:'التحديد، الأثر، والختم',en:'Specification, trace, and seal'}},
-  {l:'ث',e:'🌱',n:{ar:'نبت / انتشار',en:'Sprout / Spread'},v:{ar:'الكثرة، البث، والتشعب',en:'Abundance, scattering, and branching'}},
-  {l:'ج',e:'🐪',n:{ar:'جمل / سنام',en:'Camel / Hump'},v:{ar:'التجمع، العلو، والحمل',en:'Gathering, elevation, and carrying'}},
-  {l:'ح',e:'🧱',n:{ar:'حائط / محيط',en:'Wall / Enclosure'},v:{ar:'الإحاطة، الحماية، والحدود',en:'Surrounding, protection, and boundaries'}},
-  {l:'خ',e:'🕳️',n:{ar:'ثقب / نفاذ',en:'Hole / Piercing'},v:{ar:'الخروج، الاختراق، والفراغ',en:'Exit, penetration, and void'}},
-  {l:'د',e:'🚪',n:{ar:'باب / مدخل',en:'Door / Entrance'},v:{ar:'الولوج، الانفتاح، والعبور',en:'Access, opening, and crossing'}},
-  {l:'ذ',e:'🗡️',n:{ar:'نصل / حدة',en:'Blade / Sharpness'},v:{ar:'القطع، النفاذ، والسرعة',en:'Cutting, piercing, and speed'}},
-  {l:'ر',e:'🧭',n:{ar:'رأس / مسار',en:'Head / Path'},v:{ar:'التوجه، الحركة، والتقدم',en:'Direction, movement, and progress'}},
-  {l:'ز',e:'⚡',n:{ar:'انزلاق / بريق',en:'Slide / Gleam'},v:{ar:'الاندفاع، اللمعان، والحركة السريعة',en:'Rush, shine, and rapid motion'}},
-  {l:'س',e:'🪚',n:{ar:'أسنان / مسنن',en:'Teeth / Serrated'},v:{ar:'التدرج، الامتداد، والتلاحم',en:'Gradation, extension, and interlocking'}},
-  {l:'ش',e:'🌿',n:{ar:'شجرة / تفرع',en:'Tree / Branching'},v:{ar:'التشعب، الانتشار، والتداخل',en:'Ramification, spread, and intertwining'}},
-  {l:'ص',e:'🎯',n:{ar:'صيد / إصابة',en:'Hunt / Target'},v:{ar:'التركيز، القصد، والثبات',en:'Focus, intent, and steadiness'}},
-  {l:'ض',e:'🗜️',n:{ar:'ضغط / انطباق',en:'Pressure / Clamping'},v:{ar:'الشدة، التلاصق، والانضمام',en:'Intensity, adhesion, and joining'}},
-  {l:'ط',e:'🛞',n:{ar:'إطار / دوران',en:'Wheel / Rotation'},v:{ar:'الطواف، الإحاطة، والاستدارة',en:'Circling, encompassing, and roundness'}},
-  {l:'ظ',e:'⛱️',n:{ar:'ظل / غطاء',en:'Shadow / Cover'},v:{ar:'الحجب، الظهور من خلف، والحماية',en:'Veiling, emerging from behind, and shade'}},
-  {l:'ع',e:'👁️',n:{ar:'عين مفتوحة',en:'Open Eye'},v:{ar:'الإبصار، الوضوح، والظهور',en:'Vision, clarity, and visibility'}},
-  {l:'غ',e:'😌',n:{ar:'عين مغلقة',en:'Closed Eye'},v:{ar:'الخفاء، الستر، والانغماس',en:'Hiddenness, covering, and immersion'}},
-  {l:'ف',e:'👄',n:{ar:'فم / فجوة',en:'Mouth / Gap'},v:{ar:'الانفراج، البوح، والانطلاق',en:'Opening wide, utterance, and release'}},
-  {l:'ق',e:'🏹',n:{ar:'قوس / مركز',en:'Bow / Center'},v:{ar:'العمق، القوة، والاستقرار',en:'Depth, force, and settling'}},
-  {l:'ك',e:'✋',n:{ar:'كف / قبضة',en:'Palm / Grip'},v:{ar:'الإمساك، التشابه، والاحتواء',en:'Grasping, likeness, and holding'}},
-  {l:'ل',e:'🔗',n:{ar:'رابط / لسان',en:'Link / Tongue'},v:{ar:'التعلق، الاتصال، والالتفاف',en:'Attachment, connection, and wrapping'}},
-  {l:'م',e:'🌊',n:{ar:'ماء / امتلاء',en:'Water / Fullness'},v:{ar:'الاحتواء، التجمع، والكمال',en:'Containment, accumulation, and completeness'}},
-  {l:'ن',e:'🐋',n:{ar:'حوت / عمق',en:'Whale / Depth'},v:{ar:'الباطن، الاستقرار في العمق، والامتداد',en:'Inner depth, settling deep, and extension'}},
-  {l:'هـ',e:'🌬️',n:{ar:'هواء / تنفس',en:'Air / Breath'},v:{ar:'الخفة، الاندفاع الداخلي، والهدوء',en:'Lightness, inner impulse, and calm'}},
-  {l:'و',e:'🪝',n:{ar:'خطاف / وتد',en:'Hook / Peg'},v:{ar:'الربط، الوصل، والتثبيت',en:'Binding, linking, and fastening'}},
-  {l:'ي',e:'🛠️',n:{ar:'يد / أداة',en:'Hand / Tool'},v:{ar:'الفعل، القدرة، والصناعة',en:'Action, capability, and craftsmanship'}}
+{l:'أ',e:'🐂',n:{ar:'رأس ثور',en:'Ox head'},v:{ar:'الأولية، القوة، والقيادة',en:'Primacy, strength, and leadership'}},
+{l:'ب',e:'⛺',n:{ar:'بيت / مأوى',en:'House / Shelter'},v:{ar:'الاحتواء، الدخول، والاستقرار',en:'Containment, entry, and stability'}},
+{l:'ت',e:'❌',n:{ar:'علامة / وسم',en:'Mark / Brand'},v:{ar:'التحديد، الأثر، والختم',en:'Specification, trace, and seal'}},
+{l:'ث',e:'🌱',n:{ar:'نبت / انتشار',en:'Sprout / Spread'},v:{ar:'الكثرة، البث، والتشعب',en:'Abundance, scattering, and branching'}},
+{l:'ج',e:'🐪',n:{ar:'جمل / سنام',en:'Camel / Hump'},v:{ar:'التجمع، العلو، والحمل',en:'Gathering, elevation, and carrying'}},
+{l:'ح',e:'🧱',n:{ar:'حائط / محيط',en:'Wall / Enclosure'},v:{ar:'الإحاطة، الحماية، والحدود',en:'Surrounding, protection, and boundaries'}},
+{l:'خ',e:'🕳️',n:{ar:'ثقب / نفاذ',en:'Hole / Piercing'},v:{ar:'الخروج، الاختراق، والفراغ',en:'Exit, penetration, and void'}},
+{l:'د',e:'🚪',n:{ar:'باب / مدخل',en:'Door / Entrance'},v:{ar:'الولوج، الانفتاح، والعبور',en:'Access, opening, and crossing'}},
+{l:'ذ',e:'🗡️',n:{ar:'نصل / حدة',en:'Blade / Sharpness'},v:{ar:'القطع، النفاذ، والسرعة',en:'Cutting, piercing, and speed'}},
+{l:'ر',e:'🧭',n:{ar:'رأس / مسار',en:'Head / Path'},v:{ar:'التوجه، الحركة، والتقدم',en:'Direction, movement, and progress'}},
+{l:'ز',e:'⚡',n:{ar:'انزلاق / بريق',en:'Slide / Gleam'},v:{ar:'الاندفاع، اللمعان، والحركة السريعة',en:'Rush, shine, and rapid motion'}},
+{l:'س',e:'🪚',n:{ar:'أسنان / مسنن',en:'Teeth / Serrated'},v:{ar:'التدرج، الامتداد، والتلاحم',en:'Gradation, extension, and interlocking'}},
+{l:'ش',e:'🌿',n:{ar:'شجرة / تفرع',en:'Tree / Branching'},v:{ar:'التشعب، الانتشار، والتداخل',en:'Ramification, spread, and intertwining'}},
+{l:'ص',e:'🎯',n:{ar:'صيد / إصابة',en:'Hunt / Target'},v:{ar:'التركيز، القصد، والثبات',en:'Focus, intent, and steadiness'}},
+{l:'ض',e:'🗜️',n:{ar:'ضغط / انطباق',en:'Pressure / Clamping'},v:{ar:'الشدة، التلاصق، والانضمام',en:'Intensity, adhesion, and joining'}},
+{l:'ط',e:'🛞',n:{ar:'إطار / دوران',en:'Wheel / Rotation'},v:{ar:'الطواف، الإحاطة، والاستدارة',en:'Circling, encompassing, and roundness'}},
+{l:'ظ',e:'⛱️',n:{ar:'ظل / غطاء',en:'Shadow / Cover'},v:{ar:'الحجب، الظهور من خلف، والحماية',en:'Veiling, emerging from behind, and shade'}},
+{l:'ع',e:'👁️',n:{ar:'عين مفتوحة',en:'Open Eye'},v:{ar:'الإبصار، الوضوح، والظهور',en:'Vision, clarity, and visibility'}},
+{l:'غ',e:'😌',n:{ar:'عين مغلقة',en:'Closed Eye'},v:{ar:'الخفاء، الستر، والانغماس',en:'Hiddenness, covering, and immersion'}},
+{l:'ف',e:'👄',n:{ar:'فم / فجوة',en:'Mouth / Gap'},v:{ar:'الانفراج، البوح، والانطلاق',en:'Opening wide, utterance, and release'}},
+{l:'ق',e:'🏹',n:{ar:'قوس / مركز',en:'Bow / Center'},v:{ar:'العمق، القوة، والاستقرار',en:'Depth, force, and settling'}},
+{l:'ك',e:'✋',n:{ar:'كف / قبضة',en:'Palm / Grip'},v:{ar:'الإمساك، التشابه، والاحتواء',en:'Grasping, likeness, and holding'}},
+{l:'ل',e:'🔗',n:{ar:'رابط / لسان',en:'Link / Tongue'},v:{ar:'التعلق، الاتصال، والالتفاف',en:'Attachment, connection, and wrapping'}},
+{l:'م',e:'🌊',n:{ar:'ماء / امتلاء',en:'Water / Fullness'},v:{ar:'الاحتواء، التجمع، والكمال',en:'Containment, accumulation, and completeness'}},
+{l:'ن',e:'🐋',n:{ar:'حوت / عمق',en:'Whale / Depth'},v:{ar:'الباطن، الاستقرار في العمق، والامتداد',en:'Inner depth, settling deep, and extension'}},
+{l:'هـ',e:'🌬️',n:{ar:'هواء / تنفس',en:'Air / Breath'},v:{ar:'الخفة، الاندفاع الداخلي، والهدوء',en:'Lightness, inner impulse, and calm'}},
+{l:'و',e:'🪝',n:{ar:'خطاف / وتد',en:'Hook / Peg'},v:{ar:'الربط، الوصل، والتثبيت',en:'Binding, linking, and fastening'}},
+{l:'ي',e:'🛠️',n:{ar:'يد / أداة',en:'Hand / Tool'},v:{ar:'الفعل، القدرة، والصناعة',en:'Action, capability, and craftsmanship'}}
 ];
 let db={
-  'علم':{r:'ع - ل - م',l:{ar:'إدراك الشيء بحقيقته، وهو نقيض الجهل.',en:'Perceiving the true nature of a thing; the opposite of ignorance.'},v:{ar:'العين المفتوحة (الإبصار) + الرابط (التعلق) + الامتلاء (إحاطة العقل بالمعنى).',en:'Open Eye (vision) + Link (attachment) + Fullness (mind encompassing meaning).'}},
-  'غمر':{r:'غ - م - ر',l:{ar:'غَمَرَ الماءُ الشيءَ أي علاه وستره وغطاه بالكامل.',en:'Water rising over something, completely covering and submerging it.'},v:{ar:'العين المغلقة (الستر) + الماء (الكثرة) + المسار (الامتداد).',en:'Closed Eye (covering) + Water (abundance) + Path (extension).'}},
-  'عبر':{r:'ع - ب - ر',l:{ar:'عَبَرَ النهر: قطعه من جانب إلى جانب.',en:'To cross a river or pass from one side to another.'},v:{ar:'العين المفتوحة (النظر للضفة) + البيت (الانتقال) + المسار (الحركة).',en:'Open Eye (looking across) + House (transition) + Path (movement).'}},
-  'غلب':{r:'غ - ل - ب',l:{ar:'قَهَرَ واستولى على الشيء بقوة.',en:'To overcome, conquer, and prevail by force.'},v:{ar:'العين المغلقة (الإطباق) + الرابط (الشد) + البيت (الاحتواء الكامل).',en:'Closed Eye (closing in) + Link (binding tight) + House (total containment).'}},
-  'بحر':{r:'ب - ح - ر',l:{ar:'الماء الكثير الملح، وكل مكان واسع جامع للماء.',en:'A vast body of salt water; any wide expanse holding abundant water.'},v:{ar:'البيت/الوعاء الكبير + الحائط/المحيط + المسار/الامتداد الواسع.',en:'House/Large basin + Wall/Enclosure + Path/Wide expanse.'}},
-  'فتح':{r:'ف - ت - ح',l:{ar:'نقيض الإغلاق، وهو إزالة الحاجز والبيان.',en:'Opposite of closing; removing a barrier and revealing.'},v:{ar:'الفم (الانفراج) + العلامة (تحديد الموضع) + الحائط (الحدود).',en:'Mouth (opening wide) + Mark (pinpointing) + Wall (boundaries).'}},
-  'كتب':{r:'ك - ت - ب',l:{ar:'الجمع والشد والخط بالقلم.',en:'Gathering, binding together, and inscribing with a pen.'},v:{ar:'الكف (القبضة) + العلامة (الأثر) + البيت (الصفحة الحافظة).',en:'Palm (grip) + Mark (imprint) + House (the preserving page).'}}
+'علم':{r:'ع - ل - م',l:{ar:'إدراك الشيء بحقيقته، وهو نقيض الجهل.',en:'Perceiving the true nature of a thing; the opposite of ignorance.'},v:{ar:'العين المفتوحة (الإبصار) + الرابط (التعلق) + الامتلاء (إحاطة العقل بالمعنى).',en:'Open Eye (vision) + Link (attachment) + Fullness (mind encompassing meaning).'}},
+'غمر':{r:'غ - م - ر',l:{ar:'غَمَرَ الماءُ الشيءَ أي علاه وستره وغطاه بالكامل.',en:'Water rising over something, completely covering and submerging it.'},v:{ar:'العين المغلقة (الستر) + الماء (الكثرة) + المسار (الامتداد).',en:'Closed Eye (covering) + Water (abundance) + Path (extension).'}},
+'عبر':{r:'ع - ب - ر',l:{ar:'عَبَرَ النهر: قطعه من جانب إلى جانب.',en:'To cross a river or pass from one side to another.'},v:{ar:'العين المفتوحة (النظر للضفة) + البيت (الانتقال) + المسار (الحركة).',en:'Open Eye (looking across) + House (transition) + Path (movement).'}},
+'غلب':{r:'غ - ل - ب',l:{ar:'قَهَرَ واستولى على الشيء بقوة.',en:'To overcome, conquer, and prevail by force.'},v:{ar:'العين المغلقة (الإطباق) + الرابط (الشد) + البيت (الاحتواء الكامل).',en:'Closed Eye (closing in) + Link (binding tight) + House (total containment).'}},
+'بحر':{r:'ب - ح - ر',l:{ar:'الماء الكثير الملح، وكل مكان واسع جامع للماء.',en:'A vast body of salt water; any wide expanse holding abundant water.'},v:{ar:'البيت/الوعاء الكبير + الحائط/المحيط + المسار/الامتداد الواسع.',en:'House/Large basin + Wall/Enclosure + Path/Wide expanse.'}},
+'فتح':{r:'ف - ت - ح',l:{ar:'نقيض الإغلاق، وهو إزالة الحاجز والبيان.',en:'Opposite of closing; removing a barrier and revealing.'},v:{ar:'الفم (الانفراج) + العلامة (تحديد الموضع) + الحائط (الحدود).',en:'Mouth (opening wide) + Mark (pinpointing) + Wall (boundaries).'}},
+'كتب':{r:'ك - ت - ب',l:{ar:'الجمع والشد والخط بالقلم.',en:'Gathering, binding together, and inscribing with a pen.'},v:{ar:'الكف (القبضة) + العلامة (الأثر) + البيت (الصفحة الحافظة).',en:'Palm (grip) + Mark (imprint) + House (the preserving page).'}}
 };
-
 function updateStatusText(){
-  const st=document.getElementById('dbStatus'),n=Object.keys(db).length;
-  st.innerText=sheetConnected?ui[lang].connected(n):ui[lang].offline(n);
+const st=document.getElementById('dbStatus'),n=Object.keys(db).length;
+st.innerText=sheetConnected?ui[lang].connected(n):ui[lang].offline(n);
 }
 
 async function loadSheet(){
-  const st=document.getElementById('dbStatus');
-  try{
-    const res=await fetch(SHEET_URL),txt=await res.text(),rows=txt.split('\n').slice(1);
-    rows.forEach(row=>{
-      const c=row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
-      if(c.length>=4){
-        const cl=s=>(s||'').replace(/^"|"$/g,'').replace(/""/g,'"').trim(),w=cl(c[0]);
-        if(w)db[w]={r:cl(c[1]),l:{ar:cl(c[2]),en:cl(c[4])||cl(c[2])},v:{ar:cl(c[3]),en:cl(c[5])||cl(c[3])}};
-      }
-    });
-    sheetConnected=true;st.style.background='#d4edda';st.style.color='#155724';
-  }catch(e){sheetConnected=false;}
-  updateStatusText();
+const st=document.getElementById('dbStatus');
+try{
+const res=await fetch(SHEET_URL),txt=await res.text(),rows=txt.split('\n').slice(1);
+rows.forEach(row=>{
+const c=row.split(/,(?=(?:(?:[^"]"){2})[^"]*latex
+)/); if(c.length&gt;=4){ const cl=s=&gt;(s||'').replace(/^"|"
+
+/g,'').replace(/""/g,'"').trim(),w=cl(c[0]);
+if(w)db[w]={r:cl(c[1]),l:{ar:cl(c[2]),en:cl(c[4])||cl(c[2])},v:{ar:cl(c[3]),en:cl(c[5])||cl(c[3])}};
+}
+});
+sheetConnected=true;st.style.background='#d4edda';st.style.color='#155724';
+}catch(e){sheetConnected=false;}
+updateStatusText();
 }
 
 function draw(list=symbols){
-  const d=document.getElementById('deck');d.innerHTML='';
-  list.forEach(x=>{
-    const el=document.createElement('div');el.className='card';
-    el.innerHTML='<div class="c-em">'+x.e+'</div><div class="c-nm">'+x.n[lang]+'</div><div class="c-lt">'+x.l+'</div>';
-    el.onclick=()=>pick(x);d.appendChild(el);
-  });
+const d=document.getElementById('deck');d.innerHTML='';
+list.forEach(x=>{
+const el=document.createElement('div');el.className='card';
+el.innerHTML='<div class="c-em">'+x.e+'</div><div class="c-nm">'+x.n[lang]+'</div><div class="c-lt">'+x.l+'</div>';
+el.onclick=()=>pick(x);d.appendChild(el);
+});
 }
 
 function flt(){
-  const q=document.getElementById('qIn').value.trim().toLowerCase();
-  draw(symbols.filter(x=>x.l.includes(q)||x.n.ar.toLowerCase().includes(q)||x.n.en.toLowerCase().includes(q)));
+const q=document.getElementById('qIn').value.trim().toLowerCase();
+draw(symbols.filter(x=>x.l.includes(q)||x.n.ar.toLowerCase().includes(q)||x.n.en.toLowerCase().includes(q)));
 }
 
 function pick(x){const i=sel.indexOf(null);if(i!==-1){sel[i]=x;upd();}}
@@ -153,81 +153,82 @@ function rem(i){if(sel[i]){sel[i]=null;document.getElementById('resBox').style.d
 function clr(){sel=[null,null,null];document.getElementById('resBox').style.display='none';upd();}
 
 function upd(){
-  let cnt=0;
-  for(let i=0;i<3;i++){
-    const el=document.getElementById('s'+i),c=sel[i];
-    if(c){
-      cnt++;el.classList.add('filled');
-      el.innerHTML='<span class="num">'+(i+1)+'</span><div style="font-size:1.6rem">'+c.e+'</div><div style="font-size:.62rem;color:#555">'+c.n[lang]+'</div><div style="font-family:Amiri,serif;font-size:1.25rem;font-weight:700;color:var(--pri)">'+c.l+'</div>';
-    }else{
-      el.classList.remove('filled');
-      el.innerHTML='<span class="num">'+(i+1)+'</span><span style="font-size:.8rem;color:#888">'+ui[lang].slot(i+1)+'</span>';
-    }
-  }
-  document.getElementById('goBtn').disabled=(cnt!==3);
+let cnt=0;
+for(let i=0;i<3;i++){
+const el=document.getElementById('s'+i),c=sel[i];
+if(c){
+cnt++;el.classList.add('filled');
+el.innerHTML='<span class="num">'+(i+1)+'</span><div style="font-size:1.6rem">'+c.e+'</div><div style="font-size:.62rem;color:#555">'+c.n[lang]+'</div><div style="font-family:Amiri,serif;font-size:1.25rem;font-weight:700;color:var(--pri)">'+c.l+'</div>';
+}else{
+el.classList.remove('filled');
+el.innerHTML='<span class="num">'+(i+1)+'</span><span style="font-size:.8rem;color:#888">'+ui[lang].slot(i+1)+'</span>';
+}
+}
+document.getElementById('goBtn').disabled=(cnt!==3);
 }
 
 async function findRoot(){
-  const cleanWord=sel.map(c=>c.l==='هـ'?'ه':c.l).join('');
-  const rawWord=sel.map(c=>c.l).join('');
-  const box=document.getElementById('resBox'),rTitle=document.getElementById('rTitle'),rLex=document.getElementById('rLex'),rVis=document.getElementById('rVis');
-  const it=db[rawWord]||db[cleanWord];
-  box.style.display='block';box.scrollIntoView({behavior:'smooth'});
-  if(it){
-    rTitle.innerText=it.r;rLex.innerText=it.l[lang];rVis.innerText=it.v[lang];return;
-  }
-  const c0=sel[0],c1=sel[1],c2=sel[2];
-  rTitle.innerText=sel.map(c=>c.l).join(' - ');
-  rLex.innerText=ui[lang].searching;
-  rVis.innerText='1- ('+c0.n[lang]+'): '+c0.v[lang]+'\n2- ('+c1.n[lang]+'): '+c1.v[lang]+'\n3- ('+c2.n[lang]+'): '+c2.v[lang];
-  try{
-    const wikiDomain=lang==='ar'?'ar.wiktionary.org':'en.wiktionary.org';
-    const url=`https://${wikiDomain}/w/api.php?action=query&prop=extracts&explaintext=1&titles=${encodeURIComponent(cleanWord)}&format=json&origin=*`;
-    const res=await fetch(url),data=await res.json(),pages=data.query.pages,pageId=Object.keys(pages)[0];
-    if(pageId!=='-1'&&pages[pageId].extract){
-      let lines=pages[pageId].extract.split('\n').map(s=>s.trim()).filter(s=>s.length>15&&!s.startsWith('='));
-      let meaning=lines.slice(0,2).join(' — ');
-      if(meaning.length>320)meaning=meaning.substring(0,320)+'...';
-      rLex.innerText=meaning?'🌐 '+meaning:ui[lang].notFound;
-    }else{rLex.innerText=ui[lang].notFound;}
-  }catch(e){rLex.innerText=ui[lang].notFound;}
+const cleanWord=sel.map(c=>c.l==='هـ'?'ه':c.l).join('');
+const rawWord=sel.map(c=>c.l).join('');
+const box=document.getElementById('resBox'),rTitle=document.getElementById('rTitle'),rLex=document.getElementById('rLex'),rVis=document.getElementById('rVis');
+const it=db[rawWord]||db[cleanWord];
+box.style.display='block';box.scrollIntoView({behavior:'smooth'});
+if(it){
+rTitle.innerText=it.r;rLex.innerText=it.l[lang];rVis.innerText=it.v[lang];return;
+}
+const c0=sel[0],c1=sel[1],c2=sel[2];
+rTitle.innerText=sel.map(c=>c.l).join(' - ');
+rLex.innerText=ui[lang].searching;
+rVis.innerText='1- ('+c0.n[lang]+'): '+c0.v[lang]+'\n2- ('+c1.n[lang]+'): '+c1.v[lang]+'\n3- ('+c2.n[lang]+'): '+c2.v[lang];
+try{
+const wikiDomain=lang==='ar'?'ar.wiktionary.org':'en.wiktionary.org';
+const url=https://${wikiDomain}/w/api.php?action=query&prop=extracts&explaintext=1&titles=${encodeURIComponent(cleanWord)}&format=json&origin=*;
+const res=await fetch(url),data=await res.json(),pages=data.query.pages,pageId=Object.keys(pages)[0];
+if(pageId!=='-1'&&pages[pageId].extract){
+let lines=pages[pageId].extract.split('\n').map(s=>s.trim()).filter(s=>s.length>15&&!s.startsWith('='));
+let meaning=lines.slice(0,2).join(' — ');
+if(meaning.length>320)meaning=meaning.substring(0,320)+'...';
+rLex.innerText=meaning?'🌐 '+meaning:ui[lang].notFound;
+}else{rLex.innerText=ui[lang].notFound;}
+}catch(e){rLex.innerText=ui[lang].notFound;}
 }
 
 function applyLang(){
-  document.documentElement.lang=lang;
-  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
-  document.getElementById('shareBtn').innerText=ui[lang].share;
-  document.getElementById('langBtn').innerText=ui[lang].btn;
-  document.getElementById('appTitle').innerText=ui[lang].title;
-  document.getElementById('appSub').innerText=ui[lang].sub;
-  document.getElementById('goBtn').innerText=ui[lang].go;
-  document.getElementById('clrBtn').innerText=ui[lang].clr;
-  document.getElementById('hLex').innerText=ui[lang].hLex;
-  document.getElementById('hVis').innerText=ui[lang].hVis;
-  document.getElementById('qIn').placeholder=ui[lang].placeholder;
-  document.getElementById('footerTxt').innerText=ui[lang].footer;
-  updateStatusText();upd();flt();
-  if(document.getElementById('resBox').style.display==='block')findRoot();
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+document.getElementById('pdfBtn').innerText=ui[lang].pdf;
+document.getElementById('shareBtn').innerText=ui[lang].share;
+document.getElementById('langBtn').innerText=ui[lang].btn;
+document.getElementById('appTitle').innerText=ui[lang].title;
+document.getElementById('appSub').innerText=ui[lang].sub;
+document.getElementById('goBtn').innerText=ui[lang].go;
+document.getElementById('clrBtn').innerText=ui[lang].clr;
+document.getElementById('hLex').innerText=ui[lang].hLex;
+document.getElementById('hVis').innerText=ui[lang].hVis;
+document.getElementById('qIn').placeholder=ui[lang].placeholder;
+document.getElementById('footerTxt').innerText=ui[lang].footer;
+updateStatusText();upd();flt();
+if(document.getElementById('resBox').style.display==='block')findRoot();
 }
 
 function toggleLang(){
-  lang=lang==='ar'?'en':'ar';
-  localStorage.setItem('root_app_lang',lang);
-  applyLang();
+lang=lang==='ar'?'en':'ar';
+localStorage.setItem('root_app_lang',lang);
+applyLang();
 }
 
 async function shareApp(){
-  const shareData={
-    title:ui[lang].title,
-    text:lang==='ar'?'جرّب تطبيق مُكتشف الجذور الرمزية لاستكشاف أسرار الجذور العربية:':'Try Symbolic Root Explorer to discover Arabic root meanings:',
-    url:window.location.href
-  };
-  if(navigator.share){
-    try{await navigator.share(shareData);}catch(e){}
-  }else{
-    navigator.clipboard.writeText(window.location.href);
-    alert(lang==='ar'?'✅ تم نسخ رابط التطبيق بنجاح!':'✅ App link copied to clipboard!');
-  }
+const shareData={
+title:ui[lang].title,
+text:lang==='ar'?'جرّب تطبيق مُكتشف الجذور الرمزية لاستكشاف أسرار الجذور العربية:':'Try Symbolic Root Explorer to discover Arabic root meanings:',
+url:window.location.href
+};
+if(navigator.share){
+try{await navigator.share(shareData);}catch(e){}
+}else{
+navigator.clipboard.writeText(window.location.href);
+alert(lang==='ar'?'✅ تم نسخ رابط التطبيق بنجاح!':'✅ App link copied to clipboard!');
+}
 }
 
 applyLang();
@@ -235,3 +236,6 @@ loadSheet();
 </script>
 </body>
 </html>
+
+
+
