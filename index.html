@@ -179,12 +179,13 @@ async function findRoot(){
   rVis.innerText='1- ('+c0.n[lang]+'): '+c0.v[lang]+'\n2- ('+c1.n[lang]+'): '+c1.v[lang]+'\n3- ('+c2.n[lang]+'): '+c2.v[lang];
   try{
     const wikiDomain=lang==='ar'?'ar.wiktionary.org':'en.wiktionary.org';
-    const url=`https://${wikiDomain}/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&titles=${encodeURIComponent(cleanWord)}&format=json&origin=*`;
+    const url=`https://${wikiDomain}/w/api.php?action=query&prop=extracts&explaintext=1&titles=${encodeURIComponent(cleanWord)}&format=json&origin=*`;
     const res=await fetch(url),data=await res.json(),pages=data.query.pages,pageId=Object.keys(pages)[0];
     if(pageId!=='-1'&&pages[pageId].extract){
-      let meaning=pages[pageId].extract.split('\n').filter(line=>line.trim().length>10).slice(0,2).join(' — ');
+      let lines=pages[pageId].extract.split('\n').map(s=>s.trim()).filter(s=>s.length>15&&!s.startsWith('='));
+      let meaning=lines.slice(0,2).join(' — ');
       if(meaning.length>320)meaning=meaning.substring(0,320)+'...';
-      rLex.innerText='🌐 '+meaning;
+      rLex.innerText=meaning?'🌐 '+meaning:ui[lang].notFound;
     }else{rLex.innerText=ui[lang].notFound;}
   }catch(e){rLex.innerText=ui[lang].notFound;}
 }
