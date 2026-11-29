@@ -163,11 +163,15 @@ return;
 renderFamilyList(found,c0,c1);
 }
 function renderFamilyList(items,c0,c1){
-const d1=Boolean(nonConnectors[c1.l]);
+const d0=Boolean(nonConnectors[c0.l]),d1=Boolean(nonConnectors[c1.l]);
 let html='<ul class="geo-list">';
 items.forEach(item=>{
-const s=item.s,isBrk=d1||Boolean(nonConnectors[s.l]);
-const tag=isBrk?(lang==='ar'?'[فصل نهائي 2-1]':'[Final Break 2-1]'):(lang==='ar'?'[التحام كلي 3]':'[Total Fusion 3]');
+const s=item.s;
+let tag='';
+if(!d0&&!d1)tag=lang==='ar'?'[التحام كلي 3]':'[Total Fusion 3]';
+else if(d0&&!d1)tag=lang==='ar'?'[فصل ابتدائي 1-2]':'[Initial Break 1-2]';
+else if(!d0&&d1)tag=lang==='ar'?'[فصل نهائي 2-1]':'[Final Break 2-1]';
+else tag=lang==='ar'?'[فصل كلي 1-1-1]':'[Total Break 1-1-1]';
 const symInfo=s?`${s.e} ${s.n[lang]} (${s.v[lang]})`:'';
 html+=`<li style="margin-bottom:6px"><strong style="color:var(--pri);cursor:pointer;text-decoration:underline" onclick="selectRootByWord('${item.w}')">${item.w.split('').join(' - ')}</strong> <span style="font-size:.76rem;color:#276749;font-weight:700">${tag}</span> — ${symInfo}<br><span style="color:#444;font-size:.82rem">${item.m}</span></li>`;
 });
@@ -240,4 +244,3 @@ applyLang();loadSheet();
 </script>
 </body>
 </html>
-
