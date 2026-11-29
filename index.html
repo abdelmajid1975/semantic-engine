@@ -49,7 +49,7 @@ footer{margin-top:25px;padding:12px;text-align:center;font-size:.78rem;color:#77
 </div>
 <header>
 <h1 id="appTitle">مُكتشف الجذور الرمزية</h1>
-<p class="sub" id="appSub">اختر 3 رموز لتكوين الجذر واستكشاف المعجم</p>
+<p class="sub" id="appSub">اختر 3 رموز للجذر الثلاثي، أو رمزين للرباعي المضعّف (AB+AB)</p>
 </header>
 <div class="status" id="dbStatus">جاري الاتصال بالمعجم...</div>
 <div class="slots" dir="rtl">
@@ -65,8 +65,8 @@ footer{margin-top:25px;padding:12px;text-align:center;font-size:.78rem;color:#77
   <h2 class="r-title" id="rTitle" dir="rtl"></h2>
   <div class="sec"><h3 id="hLex">📖 المعنى المعجمي:</h3><p id="rLex"></p></div>
   <div class="sec geo-sec"><h3 id="hGeo">📐 التحليل الهندسي البصري (Manifesto v5.0):</h3><div id="rGeo"></div></div>
-  <div class="sec geo-sec" style="background:#f4f0fb;border-inline-start-color:#6b46c1"><h3 id="hDer" style="color:#553c9a">🧬 هندسة المشتقات الاسمية (قانون الإزاحة واللحام):</h3><div id="rDer"></div></div>
-  <div class="sec geo-sec" style="background:#eefaf3;border-inline-start-color:#2f855a"><h3 id="hFam" style="color:#276749">🌳 عائلة النواة الثنائية (تغيّر الحرف الثالث):</h3><div id="rFam"></div></div>
+  <div class="sec geo-sec" id="derBox" style="background:#f4f0fb;border-inline-start-color:#6b46c1"><h3 id="hDer" style="color:#553c9a">🧬 هندسة المشتقات الاسمية (قانون الإزاحة واللحام):</h3><div id="rDer"></div></div>
+  <div class="sec geo-sec" id="famBox" style="background:#eefaf3;border-inline-start-color:#2f855a"><h3 id="hFam" style="color:#276749">🌳 عائلة النواة الثنائية (تغيّر الحرف الثالث):</h3><div id="rFam"></div></div>
   <div class="sec"><h3 id="hVis">👁️ التقاء الصورة بالمعنى:</h3><p id="rVis" style="white-space:pre-line"></p></div>
 </div>
 <input type="text" class="filter" id="qIn" onkeyup="flt()" placeholder="🔍 ابحث عن حرف أو رمز...">
@@ -78,8 +78,8 @@ const SHEET_URL=`https://google.com{SHEET_ID}/gviz/tq?tqx=out:csv`;
 let lang=localStorage.getItem('root_app_lang')||'ar',sheetConnected=false,sel=[null,null,null];
 
 const ui={
-  ar:{pdf:'📄 الوثيقة (PDF)',share:'📤 مشاركة',btn:'English',title:'مُكتشف الجذور الرمزية',sub:'اختر 3 رموز لتكوين الجذر واستكشاف المعجم',connected:n=>`✅ متصل بـ Google Sheets (${n} جذراً متاحاً)`,offline:n=>`📚 يعمل بالمعجم المدمج (${n} جذور) + Wiktionary`,slot:i=>`الرمز ${i}`,go:'ابحث في المعجم',clr:'إفراغ',hLex:'📖 المعنى المعجمي:',hGeo:'📐 التحليل الهندسي البصري (Manifesto v5.0):',hVis:'👁️ التقاء الصورة بالمعنى:',placeholder:'🔍 ابحث عن حرف أو رمز...',searching:'⏳ جاري البحث في المعجم الإلكتروني (Wiktionary)...',notFound:'جذر غير مسجل في المعجم، استنتج معناه من الهندسة البصرية والتقاء رموزه:',footer:'© 2026 عبد المجيد حراف (Abdelmajid Harraf). جميع الحقوق محفوظة.'},
-  en:{pdf:'📄 Manifesto (PDF)',share:'📤 Share',btn:'العربية',title:'Symbolic Root Explorer',sub:'Select 3 symbols to form a root and explore the lexicon',connected:n=>`✅ Connected to Google Sheets (${n} roots available)`,offline:n=>`📚 Built-in lexicon (${n} roots) + Wiktionary`,slot:i=>`Symbol ${i}`,go:'Search Lexicon',clr:'Clear',hLex:'📖 Lexical Meaning:',hGeo:'📐 Visual-Geometric Analysis (Manifesto v5.0):',hVis:'👁️ Image & Meaning Fusion:',placeholder:'🔍 Search for a letter or symbol...',searching:'⏳ Searching online lexicon (Wiktionary)...',notFound:'Root not found in lexicon; deduce its meaning from its visual geometry and symbol fusion:',footer:'© 2026 Abdelmajid Harraf. All rights reserved.'}
+  ar:{pdf:'📄 الوثيقة (PDF)',share:'📤 مشاركة',btn:'English',title:'مُكتشف الجذور الرمزية',sub:'اختر 3 رموز للجذر الثلاثي، أو رمزين للرباعي المضعّف (AB+AB)',connected:n=>`✅ متصل بـ Google Sheets (${n} جذراً متاحاً)`,offline:n=>`📚 يعمل بالمعجم المدمج (${n} جذور) + Wiktionary`,slot:i=>`الرمز ${i}`,go:'ابحث في المعجم',goQuad:'تحليل الرباعي المضعّف (AB+AB)',clr:'إفراغ',hLex:'📖 المعنى المعجمي:',hGeo:'📐 التحليل الهندسي البصري (Manifesto v5.0):',hVis:'👁️ التقاء الصورة بالمعنى:',placeholder:'🔍 ابحث عن حرف أو رمز...',searching:'⏳ جاري البحث في المعجم الإلكتروني (Wiktionary)...',notFound:'جذر غير مسجل في المعجم، استنتج معناه من الهندسة البصرية والتقاء رموزه:',footer:'© 2026 عبد المجيد حراف (Abdelmajid Harraf). جميع الحقوق محفوظة.'},
+  en:{pdf:'📄 Manifesto (PDF)',share:'📤 Share',btn:'العربية',title:'Symbolic Root Explorer',sub:'Select 3 symbols for a triliteral root, or 2 for quadriliteral (AB+AB)',connected:n=>`✅ Connected to Google Sheets (${n} roots available)`,offline:n=>`📚 Built-in lexicon (${n} roots) + Wiktionary`,slot:i=>`Symbol ${i}`,go:'Search Lexicon',goQuad:'Analyze Quadriliteral (AB+AB)',clr:'Clear',hLex:'📖 Lexical Meaning:',hGeo:'📐 Visual-Geometric Analysis (Manifesto v5.0):',hVis:'👁️ Image & Meaning Fusion:',placeholder:'🔍 Search for a letter or symbol...',searching:'⏳ Searching online lexicon (Wiktionary)...',notFound:'Root not found in lexicon; deduce its meaning from its visual geometry and symbol fusion:',footer:'© 2026 Abdelmajid Harraf. All rights reserved.'}
 };
 
 const nonConnectors={
@@ -129,118 +129,251 @@ let db={
   'غمر':{r:'غ - م - ر',l:{ar:'غَمَرَ الماءُ الشيءَ أي علاه وستره وغطاه بالكامل.',en:'Water rising over something, completely covering and submerging it.'},v:{ar:'العين المغلقة (الستر) + الماء (الكثرة) + المسار (الامتداد).',en:'Closed Eye (covering) + Water (abundance) + Path (extension).'}},
   'عبر':{r:'ع - ب - ر',l:{ar:'عَبَرَ النهر: قطعه من جانب إلى جانب.',en:'To cross a river or pass from one side to another.'},v:{ar:'العين المفتوحة (النظر للضفة) + البيت (الانتقال) + المسار (الحركة).',en:'Open Eye (looking across) + House (transition) + Path (movement).'}},
   'فتح':{r:'ف - ت - ح',l:{ar:'نقيض الإغلاق، وهو إزالة الحاجز والبيان.',en:'Opposite of closing; removing a barrier and revealing.'},v:{ar:'الفم (الانفراج) + العلامة (تحديد الموضع) + الحائط (الحدود).',en:'Mouth (opening wide) + Mark (pinpointing) + Wall (boundaries).'}},
-  'كتب':{r:'ك - ت - ب',l:{ar:'الجمع والشد والخط بالقلم.',en:'Gathering, binding together, and inscribing with a pen.'},v:{ar:'الكف (القبضة) + العلامة (الأثر) + البيت (الصفحة الحافظة).',en:'Palm (grip) + Mark (imprint) + House (the preserving page).'}}
+  'كتب':{r:'ك - ت - ب',l:{ar:'الجمع والشد والخط بالقلم.',en:'Gathering, binding together, and inscribing with a pen.'},v:{ar:'الكف (القبضة) + العلامة (الأثر) + البيت (الصفحة الحافظة).',en:'Palm (grip) + Mark (imprint) + House (the preserving page).'}},
+  'زلزل':{r:'ز - ل - ز - ل',l:{ar:'حَرَّكَ الشيءَ وهزَّه بشدة واضطراب متكرر.',en:'Shaking and trembling violently with repeated discrete impulses.'},v:{ar:'تكرار منفصل بصرياً (ز ل + ز ل): الزاي المنفصلة تولّد اهتزازاً متقطعاً ونبضات صوتية منفصلة.',en:'Visually disconnected reduplication (ز ل + ز ل): isolated Zay produces discrete, interrupted vibration pulses.'}},
+  'همهم':{r:'هـ - م - هـ - م',l:{ar:'رَدَّدَ الصوتَ في صدره متواصلاً غير منقطع.',en:'Murmuring with a continuous, uninterrupted acoustic resonance.'},v:{ar:'تكرار متصل بصرياً (همهم): اتصال الهاء والميم يجسد رنيناً صوتياً متواصلاً لا ينقطع.',en:'Visually connected reduplication (همهم): full connection embodies continuous, unbroken acoustic resonance.'}}
 };
+
+function analyzeQuadriliteral(c0,c1){
 function selectRootByWord(w){
-const chars=w.split('').map(ch=>ch==='ه'?'هـ':ch);
-if(chars.length===3){
-sel=chars.map(ch=>symbols.find(s=>s.l===ch)||null);
-if(sel.every(Boolean)){upd();findRoot();}
+  const chars=w.split('').map(ch=>ch==='ه'?'هـ':ch);
+  if(chars.length===3){
+    sel=chars.map(ch=>symbols.find(s=>s.l===ch)||null);
+    if(sel.every(Boolean)){upd();findRoot();}
+  }
 }
-}
+
 async function scanOnlineFamily(prefix,c0,c1){
-const box=document.getElementById('rFam');
-box.innerHTML=lang==='ar'?'⏳ جاري مسح الجذور المشتركة في الحرفين الأولين من المعجم الإلكتروني...':'⏳ Scanning online lexicon for shared bilateral core roots...';
-const wikiDomain=lang==='ar'?'ar.wiktionary.org':'en.wiktionary.org';
-const found=[];
-await Promise.all(symbols.map(async s=>{
-const third=s.l==='هـ'?'ه':s.l,word=prefix+third;
-try{
-const res=await fetch(`https://${wikiDomain}/w/api.php?action=query&prop=extracts&explaintext=1&titles=${encodeURIComponent(word)}&format=json&origin=*`);
-const data=await res.json(),pages=data.query.pages,pid=Object.keys(pages).at(0);
-if(pid!=='-1'&&pages[pid].extract){
-let lines=pages[pid].extract.split('\n').map(x=>x.trim()).filter(x=>x.length>15&&!x.startsWith('='));
-let m=lines.slice(0,1).join(' ');
-if(m.length>140)m=m.substring(0,140)+'...';
-if(m)found.push({w:word,s:s,m:m});
+  const box=document.getElementById('rFam');
+  box.innerHTML=lang==='ar'?'⏳ جاري مسح الجذور المشتركة في المعجم الإلكتروني...':'⏳ Scanning online lexicon...';
+  const wikiDomain=lang==='ar'?'ar.wiktionary.org':'en.wiktionary.org',found=[];
+  await Promise.all(symbols.map(async s=>{
+    const third=s.l==='هـ'?'ه':s.l,word=prefix+third;
+    try{
+      const res=await fetch(`https://${wikiDomain}/w/api.php?action=query&prop=extracts&explaintext=1&titles=${encodeURIComponent(word)}&format=json&origin=*`);
+      const data=await res.json(),pages=data.query.pages,pid=Object.keys(pages).at(0);
+      if(pid!=='-1'&&pages[pid].extract){
+        let lines=pages[pid].extract.split('\n').map(x=>x.trim()).filter(x=>x.length>15&&!x.startsWith('='));
+        let m=lines.slice(0,1).join(' ');
+        if(m.length>140)m=m.substring(0,140)+'...';
+        if(m)found.push({w:word,s:s,m:m});
+      }
+    }catch(e){}
+  }));
+  if(!found.length){
+    box.innerHTML=lang==='ar'?'لم يُعثر على جذور إضافية.':'No additional roots found.';
+    return;
+  }
+  renderFamilyList(found,c0,c1);
 }
-}catch(e){}
-}));
-if(!found.length){
-box.innerHTML=lang==='ar'?'لم يُعثر على جذور إضافية لهذه النواة.':'No additional roots found for this bilateral core.';
-return;
-}
-renderFamilyList(found,c0,c1);
-}
+
 function renderFamilyList(items,c0,c1){
-const d0=Boolean(nonConnectors[c0.l]),d1=Boolean(nonConnectors[c1.l]);
-let html='<ul class="geo-list">';
-items.forEach(item=>{
-const s=item.s;
-let tag='';
-if(!d0&&!d1)tag=lang==='ar'?'[التحام كلي 3]':'[Total Fusion 3]';
-else if(d0&&!d1)tag=lang==='ar'?'[فصل ابتدائي 1-2]':'[Initial Break 1-2]';
-else if(!d0&&d1)tag=lang==='ar'?'[فصل نهائي 2-1]':'[Final Break 2-1]';
-else tag=lang==='ar'?'[فصل كلي 1-1-1]':'[Total Break 1-1-1]';
-const symInfo=s?`${s.e} ${s.n[lang]} (${s.v[lang]})`:'';
-html+=`<li style="margin-bottom:6px"><strong style="color:var(--pri);cursor:pointer;text-decoration:underline" onclick="selectRootByWord('${item.w}')">${item.w.split('').join(' - ')}</strong> <span style="font-size:.76rem;color:#276749;font-weight:700">${tag}</span> — ${symInfo}<br><span style="color:#444;font-size:.82rem">${item.m}</span></li>`;
-});
-html+='</ul>';
-document.getElementById('rFam').innerHTML=html;
+  const d0=Boolean(nonConnectors[c0.l]),d1=Boolean(nonConnectors[c1.l]);
+  let html='<ul class="geo-list">';
+  items.forEach(item=>{
+    const s=item.s;
+    let tag=!d0&&!d1?(lang==='ar'?'[التحام كلي 3]':'[Total Fusion 3]')
+      :d0&&!d1?(lang==='ar'?'[فصل ابتدائي 1-2]':'[Initial Break 1-2]')
+      :!d0&&d1?(lang==='ar'?'[فصل نهائي 2-1]':'[Final Break 2-1]')
+      :(lang==='ar'?'[فصل كلي 1-1-1]':'[Total Break 1-1-1]');
+    const symInfo=s?`${s.e} ${s.n[lang]} (${s.v[lang]})`:'';
+    html+=`<li style="margin-bottom:6px"><strong style="color:var(--pri);cursor:pointer;text-decoration:underline" onclick="selectRootByWord('${item.w}')">${item.w.split('').join(' - ')}</strong> <span style="font-size:.76rem;color:#276749;font-weight:700">${tag}</span> — ${symInfo}<br><span style="color:#444;font-size:.82rem">${item.m}</span></li>`;
+  });
+  document.getElementById('rFam').innerHTML=html+'</ul>';
 }
-function analyzeFamily(c0,c1,c2){
-const p0=c0.l==='هـ'?'ه':c0.l,p1=c1.l==='هـ'?'ه':c1.l,prefix=p0+p1;
-const matches=Object.keys(db).filter(w=>w.startsWith(prefix)&&w.length===3);
-if(matches.length>0){
-const items=matches.map(w=>{
-const thirdChar=w.at(2)==='ه'?'هـ':w.at(2);
-const s=symbols.find(x=>x.l===thirdChar);
-return {w:w,s:s,m:db[w].l[lang]};
-});
-renderFamilyList(items,c0,c1);
-const btnTxt=lang==='ar'?`🔍 توسيع البحث في المعجم الإلكتروني للنواة (${p0}${p1})`:`🔍 Scan Wiktionary for more (${p0}${p1}-) roots`;
-document.getElementById('rFam').innerHTML+=`<button type="button" onclick="scanOnlineFamily('${prefix}',sel.at(0),sel.at(1))" style="margin-top:6px;padding:5px 12px;font-size:.78rem;background:#2f855a;color:#fff;border-radius:15px">${btnTxt}</button>`;
-}else{
-const btnTxt=lang==='ar'?`🔍 استكشاف كل الأفعال المشتركة في (${p0}${p1}) من المعجم الإلكتروني`:`🔍 Discover all verbs starting with (${p0}${p1}-) online`;
-document.getElementById('rFam').innerHTML=`<p style="margin:0 0 6px;font-size:.84rem;color:#555">${lang==='ar'?'لا توجد جذور أخرى مسجلة لهذه النواة في الجدول المحلي.':'No sibling roots recorded locally for this bilateral core.'}</p><button type="button" onclick="scanOnlineFamily('${prefix}',sel.at(0),sel.at(1))" style="padding:5px 12px;font-size:.78rem;background:#2f855a;color:#fff;border-radius:15px">${btnTxt}</button>`;
+
+function analyzeFamily(c0,c1){
+  const p0=c0.l==='هـ'?'ه':c0.l,p1=c1.l==='هـ'?'ه':c1.l,prefix=p0+p1;
+  const matches=Object.keys(db).filter(w=>w.startsWith(prefix)&&w.length===3);
+  if(matches.length>0){
+    renderFamilyList(matches.map(w=>({w:w,s:symbols.find(x=>x.l===(w.at(2)==='ه'?'هـ':w.at(2))),m:db[w].l[lang]})),c0,c1);
+    const btnTxt=lang==='ar'?`🔍 توسيع البحث في المعجم الإلكتروني للنواة (${p0}${p1})`:`🔍 Scan Wiktionary for more (${p0}${p1}-) roots`;
+    document.getElementById('rFam').innerHTML+=`<button type="button" onclick="scanOnlineFamily('${prefix}',sel.at(0),sel.at(1))" style="margin-top:6px;padding:5px 12px;font-size:.78rem;background:#2f855a;color:#fff;border-radius:15px">${btnTxt}</button>`;
+  }else{
+    const btnTxt=lang==='ar'?`🔍 استكشاف كل الأفعال المشتركة في (${p0}${p1}) من المعجم الإلكتروني`:`🔍 Discover all verbs starting with (${p0}${p1}-) online`;
+    document.getElementById('rFam').innerHTML=`<p style="margin:0 0 6px;font-size:.84rem;color:#555">${lang==='ar'?'لا توجد جذور أخرى مسجلة محلياً لهذه النواة.':'No sibling roots recorded locally.'}</p><button type="button" onclick="scanOnlineFamily('${prefix}',sel.at(0),sel.at(1))" style="padding:5px 12px;font-size:.78rem;background:#2f855a;color:#fff;border-radius:15px">${btnTxt}</button>`;
+  }
 }
-}
+
 function analyzeDerivatives(c0,c1,c2){
-const l0=c0.l==='أ'?'آ':c0.l,l1=c1.l,l2=c2.l==='هـ'?'ه':c2.l;
-const fael=(c0.l==='أ'?'آ':l0+'ا')+l1+l2,mafool='م'+l0+l1+'و'+l2,faeel=l0+l1+'ي'+l2;
-if(lang==='ar'){
-return `<ul class="geo-list"><li><strong>اسم الفاعل (${fael}):</strong> إزاحة بالألف المنفصلة (${l0}ا + ${l1}${l2})؛ تعزل الألف الذاتَ الفاعلة في الصدارة عن بقية الحدث.</li><li><strong>اسم المفعول (${mafool}):</strong> إزاحة بالواو المنفصلة (م${l0}${l1}و + ${l2})؛ تحبس الواو طاقة الفعل وتُظهر النتيجة منفصلة في النهاية.</li><li><strong>الصفة المشبهة (${faeel}):</strong> لحام بصري بالياء المتصلة؛ تدمج الياء الصفة في جوهر الموصوف ككتلة واحدة دائمة.</li></ul>`;
+  const l0=c0.l==='أ'?'آ':c0.l,l1=c1.l,l2=c2.l==='هـ'?'ه':c2.l;
+  const fael=(c0.l==='أ'?'آ':l0+'ا')+l1+l2,mafool='م'+l0+l1+'و'+l2,faeel=l0+l1+'ي'+l2;
+  return lang==='ar'
+    ?`<ul class="geo-list"><li><strong>اسم الفاعل (${fael}):</strong> إزاحة بالألف المنفصلة (${l0}ا + ${l1}${l2})؛ تعزل الألف الذاتَ الفاعلة في الصدارة.</li><li><strong>اسم المفعول (${mafool}):</strong> إزاحة بالواو المنفصلة (م${l0}${l1}و + ${l2})؛ تحبس الواو طاقة الفعل وتُظهر النتيجة منفصلة.</li><li><strong>الصفة المشبهة (${faeel}):</strong> لحام بصري بالياء المتصلة؛ تدمج الياء الصفة في جوهر الموصوف ككتلة واحدة.</li></ul>`
+    :`<ul class="geo-list"><li><strong>Active Participle (${fael}):</strong> Alif-Disconnection (${l0}ا + ${l1}${l2}); isolates the agent in front.</li><li><strong>Passive Participle (${mafool}):</strong> Waw-Disconnection (م${l0}${l1}و + ${l2}); isolates the final outcome.</li><li><strong>Stative Adjective (${faeel}):</strong> Ya-Visual Welding; fuses quality permanently into core entity.</li></ul>`;
 }
-return `<ul class="geo-list"><li><strong>Active Participle (${fael}):</strong> Alif-Disconnection (${l0}ا + ${l1}${l2}); isolated Alif detaches the agent in front from the rest of the action.</li><li><strong>Passive Participle (${mafool}):</strong> Waw-Disconnection (م${l0}${l1}و + ${l2}); isolated Waw traps action energy and isolates the final outcome.</li><li><strong>Stative Adjective (${faeel}):</strong> Ya-Visual Welding; connected Ya fuses the quality permanently into the core entity.</li></ul>`;
-}
+
 function analyzeGeometry(c0,c1,c2){
-const d0=Boolean(nonConnectors[c0.l]),d1=Boolean(nonConnectors[c1.l]),isGem=(c1.l===c2.l);
-let pattern='',core='',role='';
-if(!d0&&!d1){
-pattern=lang==='ar'?'النمط — التحام بصري كلي':'Pattern — Total Visual Fusion';
-core=lang==='ar'?`(${c0.l}${c1.l}) — الحرفان (1 + 2)`:`(${c0.l}${c1.l}) — Radicals (1 + 2)`;
-role=lang==='ar'?'تتصل الحروف الثلاثة في كتلة واحدة لتدل على اندماج وتزامن عناصر الحدث.':'All three letters fuse into one block, signifying integration and simultaneity.';
-}else if(d0&&!d1){
-const op=nonConnectors[c0.l].init[lang];
-pattern=lang==='ar'?'النمط [1 - 2] — فصل ابتدائي (مُوجِّه + نواة)':'Pattern [1 - 2] — Initial Disconnection (Director + Core)';
-core=lang==='ar'?`(${c1.l}${c2.l}) — الحرفان (2 + 3)`:`(${c1.l}${c2.l}) — Radicals (2 + 3)`;
-role=lang==='ar'?`الحرف المنفصل (${c0.l}) يعمل كمُوجِّه ابتدائي: ${op}.`:`Initial disconnected (${c0.l}) acts as pre-posed director: ${op}.`;
-}else if(!d0&&d1){
-const sp=nonConnectors[c2.l]?nonConnectors[c2.l].fin[lang]:`${c2.n[lang]} (${c2.v[lang]})`;
-pattern=lang==='ar'?'النمط [2 - 1] — فصل نهائي (نواة + مُخصِّص)':'Pattern [2 - 1] — Final Disconnection (Core + Specifier)';
-core=lang==='ar'?`(${c0.l}${c1.l}) — الحرفان (1 + 2)`:`(${c0.l}${c1.l}) — Radicals (1 + 2)`;
-role=lang==='ar'?`النواة المتصلة (${c0.l}${c1.l}) تمثل الفعل العام، والمنفصل (${c2.l}) يحدد الأداة: ${sp}.`:`Connected core (${c0.l}${c1.l}) gives general action; isolated (${c2.l}) specifies instrument: ${sp}.`;
-}else{
-pattern=lang==='ar'?'النمط [1 - 1 - 1] — فصل كلي (تسلسل زمني)':'Pattern [1 - 1 - 1] — Total Disconnection (Chronological)';
-core=lang==='ar'?'حروف منفصلة متتابعة (مثير ← مسار ← نتيجة)':'Sequential isolated units (Stimulus → Trajectory → Outcome)';
-role=lang==='ar'?`يُقرأ كمسار من 3 خطوات: (${c0.n[lang]}) ← (${c1.n[lang]}) ← (${c2.n[lang]}).`:`Read as a 3-step sequence: (${c0.n[lang]}) → (${c1.n[lang]}) → (${c2.n[lang]}).`;
+  const d0=Boolean(nonConnectors[c0.l]),d1=Boolean(nonConnectors[c1.l]),isGem=(c1.l===c2.l);
+  let pattern='',core='',role='';
+  if(!d0&&!d1){
+    pattern=lang==='ar'?'النمط — التحام بصري كلي':'Pattern — Total Visual Fusion';
+    core=lang==='ar'?`(${c0.l}${c1.l}) — الحرفان (1 + 2)`:`(${c0.l}${c1.l}) — Radicals (1 + 2)`;
+    role=lang==='ar'?'تتصل الحروف الثلاثة في كتلة واحدة لتدل على اندماج وتزامن عناصر الحدث.':'All three letters fuse into one block, signifying integration and simultaneity.';
+  }else if(d0&&!d1){
+    const op=nonConnectors[c0.l].init[lang];
+    pattern=lang==='ar'?'النمط [1 - 2] — فصل ابتدائي (مُوجِّه + نواة)':'Pattern [1 - 2] — Initial Disconnection (Director + Core)';
+    core=lang==='ar'?`(${c1.l}${c2.l}) — الحرفان (2 + 3)`:`(${c1.l}${c2.l}) — Radicals (2 + 3)`;
+    role=lang==='ar'?`الحرف المنفصل (${c0.l}) يعمل كمُوجِّه ابتدائي: ${op}.`:`Initial disconnected (${c0.l}) acts as pre-posed director: ${op}.`;
+  }else if(!d0&&d1){
+    const sp=nonConnectors[c2.l]?nonConnectors[c2.l].fin[lang]:`${c2.n[lang]} (${c2.v[lang]})`;
+    pattern=lang==='ar'?'النمط [2 - 1] — فصل نهائي (نواة + مُخصِّص)':'Pattern [2 - 1] — Final Disconnection (Core + Specifier)';
+    core=lang==='ar'?`(${c0.l}${c1.l}) — الحرفان (1 + 2)`:`(${c0.l}${c1.l}) — Radicals (1 + 2)`;
+    role=lang==='ar'?`النواة المتصلة (${c0.l}${c1.l}) تمثل الفعل العام، والمنفصل (${c2.l}) يحدد الأداة: ${sp}.`:`Connected core (${c0.l}${c1.l}) gives general action; isolated (${c2.l}) specifies instrument: ${sp}.`;
+  }else{
+    pattern=lang==='ar'?'النمط [1 - 1 - 1] — فصل كلي (تسلسل زمني)':'Pattern [1 - 1 - 1] — Total Disconnection (Chronological)';
+    core=lang==='ar'?'حروف منفصلة متتابعة (مثير ← مسار ← نتيجة)':'Sequential isolated units (Stimulus → Trajectory → Outcome)';
+    role=lang==='ar'?`يُقرأ كمسار من 3 خطوات: (${c0.n[lang]}) ← (${c1.n[lang]}) ← (${c2.n[lang]}).`:`Read as a 3-step sequence: (${c0.n[lang]}) → (${c1.n[lang]}) → (${c2.n[lang]}).`;
+  }
+  const gemNote=isGem?(lang==='ar'?'<li><strong>بنية مضعّفة:</strong> تُفكّ هندسياً إلى ثلاثي لتحديد موقع الفصل.</li>':'<li><strong>Geminate:</strong> Unpacked into triliteral form to localize breaks.</li>'):'';
+  return `<span class="geo-badge">${pattern}</span><ul class="geo-list"><li><strong>${lang==='ar'?'النواة الثنائية:':'Bilateral Core:'}</strong> ${core}</li><li><strong>${lang==='ar'?'الوظيفة الهندسية:':'Geometric Function:'}</strong> ${role}</li>${gemNote}</ul>`;
 }
-const gemNote=isGem?(lang==='ar'?'<li><strong>بنية مضعّفة:</strong> تُفكّ هندسياً إلى ثلاثي لتحديد موقع الفصل.</li>':'<li><strong>Geminate:</strong> Unpacked into triliteral form to localize breaks.</li>'):'';
-return `<span class="geo-badge">${pattern}</span><ul class="geo-list"><li><strong>${lang==='ar'?'النواة الثنائية:':'Bilateral Core:'}</strong> ${core}</li><li><strong>${lang==='ar'?'الوظيفة الهندسية:':'Geometric Function:'}</strong> ${role}</li>${gemNote}</ul>`;
+
+function updateStatusText(){
+  const st=document.getElementById('dbStatus'),n=Object.keys(db).length;
+  st.innerText=sheetConnected?ui[lang].connected(n):ui[lang].offline(n);
 }
-function updateStatusText(){const st=document.getElementById('dbStatus'),n=Object.keys(db).length;st.innerText=sheetConnected?ui[lang].connected(n):ui[lang].offline(n);}
-async function loadSheet(){const st=document.getElementById('dbStatus');try{const res=await fetch(SHEET_URL),txt=await res.text(),rows=txt.split('\n').slice(1);rows.forEach(row=>{const c=row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);if(c.length>=4){const cl=s=>(s||'').replace(/^"|"$/g,'').replace(/""/g,'"').trim(),w=cl(c.at(0));if(w)db[w]={r:cl(c.at(1)),l:{ar:cl(c.at(2)),en:cl(c.at(4))||cl(c.at(2))},v:{ar:cl(c.at(3)),en:cl(c.at(5))||cl(c.at(3))}};}});sheetConnected=true;st.style.background='#d4edda';st.style.color='#155724';}catch(e){sheetConnected=false;}updateStatusText();}
-function draw(list=symbols){const d=document.getElementById('deck');d.innerHTML='';list.forEach(x=>{const el=document.createElement('div');el.className='card';el.innerHTML='<div class="c-em">'+x.e+'</div><div class="c-nm">'+x.n[lang]+'</div><div class="c-lt">'+x.l+'</div>';el.onclick=()=>pick(x);d.appendChild(el);});}
-function flt(){const q=document.getElementById('qIn').value.trim().toLowerCase();draw(symbols.filter(x=>x.l.includes(q)||x.n.ar.toLowerCase().includes(q)||x.n.en.toLowerCase().includes(q)));}
+
+async function loadSheet(){
+  const st=document.getElementById('dbStatus');
+  try{
+    const res=await fetch(SHEET_URL),txt=await res.text(),rows=txt.split('\n').slice(1);
+    rows.forEach(row=>{
+      const c=row.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/);
+      if(c.length>=4){
+        const cl=s=>(s||'').replace(/^"|"$/g,'').replace(/""/g,'"').trim(),w=cl(c.at(0));
+        if(w)db[w]={r:cl(c.at(1)),l:{ar:cl(c.at(2)),en:cl(c.at(4))||cl(c.at(2))},v:{ar:cl(c.at(3)),en:cl(c.at(5))||cl(c.at(3))}};
+      }
+    });
+    sheetConnected=true;st.style.background='#d4edda';st.style.color='#155724';
+  }catch(e){sheetConnected=false;}
+  updateStatusText();
+}
+
+function draw(list=symbols){
+  const d=document.getElementById('deck');d.innerHTML='';
+  list.forEach(x=>{
+    const el=document.createElement('div');el.className='card';
+    el.innerHTML='<div class="c-em">'+x.e+'</div><div class="c-nm">'+x.n[lang]+'</div><div class="c-lt">'+x.l+'</div>';
+    el.onclick=()=>pick(x);d.appendChild(el);
+  });
+}
+
+function flt(){
+  const q=document.getElementById('qIn').value.trim().toLowerCase();
+  draw(symbols.filter(x=>x.l.includes(q)||x.n.ar.toLowerCase().includes(q)||x.n.en.toLowerCase().includes(q)));
+}
+
 function pick(x){const i=sel.indexOf(null);if(i!==-1){sel[i]=x;upd();}}
 function rem(i){if(sel[i]){sel[i]=null;document.getElementById('resBox').style.display='none';upd();}}
 function clr(){sel=[null,null,null];document.getElementById('resBox').style.display='none';upd();}
-function upd(){let cnt=0;for(let i=0;i<3;i++){const el=document.getElementById('s'+i),c=sel[i];if(c){cnt++;el.classList.add('filled');el.innerHTML='<span class="num">'+(i+1)+'</span><div style="font-size:1.6rem">'+c.e+'</div><div style="font-size:.62rem;color:#555">'+c.n[lang]+'</div><div style="font-family:Amiri,serif;font-size:1.25rem;font-weight:700;color:var(--pri)">'+c.l+'</div>';}else{el.classList.remove('filled');el.innerHTML='<span class="num">'+(i+1)+'</span><span style="font-size:.8rem;color:#888">'+ui[lang].slot(i+1)+'</span>';}}document.getElementById('goBtn').disabled=(cnt!==3);}
-async function findRoot(){const cleanWord=sel.map(c=>c.l==='هـ'?'ه':c.l).join(''),rawWord=sel.map(c=>c.l).join(''),box=document.getElementById('resBox'),rTitle=document.getElementById('rTitle'),rLex=document.getElementById('rLex'),rVis=document.getElementById('rVis'),c0=sel.at(0),c1=sel.at(1),c2=sel.at(2);document.getElementById('rGeo').innerHTML=analyzeGeometry(c0,c1,c2);document.getElementById('rDer').innerHTML=analyzeDerivatives(c0,c1,c2);analyzeFamily(c0,c1,c2);const it=db[rawWord]||db[cleanWord];box.style.display='block';box.scrollIntoView({behavior:'smooth'});if(it){rTitle.innerText=it.r;rLex.innerText=it.l[lang];rVis.innerText=it.v[lang];return;}rTitle.innerText=sel.map(c=>c.l).join(' - ');rLex.innerText=ui[lang].searching;rVis.innerText='1- ('+c0.n[lang]+'): '+c0.v[lang]+'\n2- ('+c1.n[lang]+'): '+c1.v[lang]+'\n3- ('+c2.n[lang]+'): '+c2.v[lang];try{const wikiDomain=lang==='ar'?'ar.wiktionary.org':'en.wiktionary.org',url=`https://${wikiDomain}/w/api.php?action=query&prop=extracts&explaintext=1&titles=${encodeURIComponent(cleanWord)}&format=json&origin=*`,res=await fetch(url),data=await res.json(),pages=data.query.pages,pageId=Object.keys(pages).at(0);if(pageId!=='-1'&&pages[pageId].extract){let lines=pages[pageId].extract.split('\n').map(s=>s.trim()).filter(s=>s.length>15&&!s.startsWith('=')),meaning=lines.slice(0,2).join(' — ');if(meaning.length>320)meaning=meaning.substring(0,320)+'...';rLex.innerText=meaning?'🌐 '+meaning:ui[lang].notFound;}else{rLex.innerText=ui[lang].notFound;}}catch(e){rLex.innerText=ui[lang].notFound;}}
-function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.getElementById('pdfBtn').innerText=ui[lang].pdf;document.getElementById('shareBtn').innerText=ui[lang].share;document.getElementById('langBtn').innerText=ui[lang].btn;document.getElementById('appTitle').innerText=ui[lang].title;document.getElementById('appSub').innerText=ui[lang].sub;document.getElementById('goBtn').innerText=ui[lang].go;document.getElementById('clrBtn').innerText=ui[lang].clr;document.getElementById('hLex').innerText=ui[lang].hLex;document.getElementById('hGeo').innerText=ui[lang].hGeo;document.getElementById('hDer').innerText=lang==='ar'?'🧬 هندسة المشتقات الاسمية (قانون الإزاحة واللحام):':'🧬 Nominal Derivatives Geometry (Disconnection & Welding):';document.getElementById('hFam').innerText=lang==='ar'?'🌳 عائلة النواة الثنائية (تغيّر الحرف الثالث):':'🌳 Bilateral Core Family (3rd Radical Variation):';document.getElementById('hVis').innerText=ui[lang].hVis;document.getElementById('qIn').placeholder=ui[lang].placeholder;document.getElementById('footerTxt').innerText=ui[lang].footer;updateStatusText();upd();flt();if(document.getElementById('resBox').style.display==='block')findRoot();}
-function toggleLang(){lang=lang==='ar'?'en':'ar';localStorage.setItem('root_app_lang',lang);applyLang();}
-async function shareApp(){const shareData={title:ui[lang].title,text:lang==='ar'?'جرّب تطبيق مُكتشف الجذور الرمزية:':'Try Symbolic Root Explorer:',url:window.location.href};if(navigator.share){try{await navigator.share(shareData);}catch(e){}}else{navigator.clipboard.writeText(window.location.href);alert(lang==='ar'?'✅ تم نسخ الرابط!':'✅ Link copied!');}}
-applyLang();loadSheet();
+
+function upd(){
+  let cnt=0;
+  for(let i=0;i<3;i++){
+    const el=document.getElementById('s'+i),c=sel[i];
+    if(c){
+      cnt++;el.classList.add('filled');
+      el.innerHTML='<span class="num">'+(i+1)+'</span><div style="font-size:1.6rem">'+c.e+'</div><div style="font-size:.62rem;color:#555">'+c.n[lang]+'</div><div style="font-family:Amiri,serif;font-size:1.25rem;font-weight:700;color:var(--pri)">'+c.l+'</div>';
+    }else{
+      el.classList.remove('filled');
+      el.innerHTML='<span class="num">'+(i+1)+'</span><span style="font-size:.8rem;color:#888">'+ui[lang].slot(i+1)+'</span>';
+    }
+  }
+  const isQuad=(sel.at(0)&&sel.at(1)&&!sel.at(2));
+  const btn=document.getElementById('goBtn');
+  btn.disabled=!(cnt===3||isQuad);
+  btn.innerText=isQuad?ui[lang].goQuad:ui[lang].go;
+}
+
+async function fetchWiktionary(word,targetEl){
+  try{
+    const wikiDomain=lang==='ar'?'ar.wiktionary.org':'en.wiktionary.org';
+    const res=await fetch(`https://${wikiDomain}/w/api.php?action=query&prop=extracts&explaintext=1&titles=${encodeURIComponent(word)}&format=json&origin=*`);
+    const data=await res.json(),pages=data.query.pages,pageId=Object.keys(pages).at(0);
+        if(pageId!=='-1'&&pages[pageId].extract){
+      let lines=pages[pageId].extract.split('\n').map(s=>s.trim()).filter(s=>s.length>15&&!s.startsWith('='));
+      let meaning=lines.slice(0,2).join(' — ');
+      if(meaning.length>320)meaning=meaning.substring(0,320)+'...';
+      targetEl.innerText=meaning?'🌐 '+meaning:ui[lang].notFound;
+    }else{targetEl.innerText=ui[lang].notFound;}
+  }catch(e){targetEl.innerText=ui[lang].notFound;}
+}
+
+async function findRoot(){
+  const box=document.getElementById('resBox'),rTitle=document.getElementById('rTitle'),rLex=document.getElementById('rLex'),rVis=document.getElementById('rVis');
+  const c0=sel.at(0),c1=sel.at(1),c2=sel.at(2);
+  if(c0&&c1&&!c2){
+    const l0=c0.l==='هـ'?'ه':c0.l,l1=c1.l==='هـ'?'ه':c1.l,quadWord=l0+l1+l0+l1;
+    document.getElementById('derBox').style.display='none';
+    document.getElementById('famBox').style.display='none';
+    document.getElementById('rGeo').innerHTML=analyzeQuadriliteral(c0,c1);
+    box.style.display='block';box.scrollIntoView({behavior:'smooth'});
+    if(db[quadWord]){rTitle.innerText=db[quadWord].r;rLex.innerText=db[quadWord].l[lang];rVis.innerText=db[quadWord].v[lang];return;}
+    rTitle.innerText=`${c0.l} - ${c1.l} - ${c0.l} - ${c1.l}`;
+    rLex.innerText=ui[lang].searching;
+    rVis.innerText=`1- (${c0.n[lang]}): ${c0.v[lang]}\n2- (${c1.n[lang]}): ${c1.v[lang]}`;
+    await fetchWiktionary(quadWord,rLex);
+    return;
+  }
+  document.getElementById('derBox').style.display='block';
+  document.getElementById('famBox').style.display='block';
+  const cleanWord=sel.map(c=>c.l==='هـ'?'ه':c.l).join(''),rawWord=sel.map(c=>c.l).join('');
+  document.getElementById('rGeo').innerHTML=analyzeGeometry(c0,c1,c2);
+  document.getElementById('rDer').innerHTML=analyzeDerivatives(c0,c1,c2);
+  analyzeFamily(c0,c1);
+  const it=db[rawWord]||db[cleanWord];
+  box.style.display='block';box.scrollIntoView({behavior:'smooth'});
+  if(it){rTitle.innerText=it.r;rLex.innerText=it.l[lang];rVis.innerText=it.v[lang];return;}
+  rTitle.innerText=sel.map(c=>c.l).join(' - ');
+  rLex.innerText=ui[lang].searching;
+  rVis.innerText='1- ('+c0.n[lang]+'): '+c0.v[lang]+'\n2- ('+c1.n[lang]+'): '+c1.v[lang]+'\n3- ('+c2.n[lang]+'): '+c2.v[lang];
+  await fetchWiktionary(cleanWord,rLex);
+}
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.getElementById('pdfBtn').innerText=ui[lang].pdf;
+  document.getElementById('shareBtn').innerText=ui[lang].share;
+  document.getElementById('langBtn').innerText=ui[lang].btn;
+  document.getElementById('appTitle').innerText=ui[lang].title;
+  document.getElementById('appSub').innerText=ui[lang].sub;
+  document.getElementById('clrBtn').innerText=ui[lang].clr;
+  document.getElementById('hLex').innerText=ui[lang].hLex;
+  document.getElementById('hGeo').innerText=ui[lang].hGeo;
+  document.getElementById('hDer').innerText=lang==='ar'?'🧬 هندسة المشتقات الاسمية (قانون الإزاحة واللحام):':'🧬 Nominal Derivatives Geometry (Disconnection & Welding):';
+  document.getElementById('hFam').innerText=lang==='ar'?'🌳 عائلة النواة الثنائية (تغيّر الحرف الثالث):':'🌳 Bilateral Core Family (3rd Radical Variation):';
+  document.getElementById('hVis').innerText=ui[lang].hVis;
+  document.getElementById('qIn').placeholder=ui[lang].placeholder;
+  document.getElementById('footerTxt').innerText=ui[lang].footer;
+  updateStatusText();upd();flt();
+  if(document.getElementById('resBox').style.display==='block')findRoot();
+}
+
+function toggleLang(){
+  lang=lang==='ar'?'en':'ar';
+  localStorage.setItem('root_app_lang',lang);
+  applyLang();
+}
+
+async function shareApp(){
+  const shareData={
+    title:ui[lang].title,
+    text:lang==='ar'?'جرّب تطبيق مُكتشف الجذور الرمزية:':'Try Symbolic Root Explorer:',
+    url:window.location.href
+  };
+  if(navigator.share){
+    try{await navigator.share(shareData);}catch(e){}
+  }else{
+    navigator.clipboard.writeText(window.location.href);
+    alert(lang==='ar'?'✅ تم نسخ رابط التطبيق بنجاح!':'✅ App link copied to clipboard!');
+  }
+}
+
+applyLang();
+loadSheet();
 </script>
 </body>
 </html>
+
