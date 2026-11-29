@@ -1,50 +1,35 @@
-<div dir="rtl">
-
 # مُكتشف الجذور الرمزية | Symbolic Root Explorer
 
-تطبيق ويب تعليمي وتفاعلي مزدوج اللغة (العربية / الإنجليزية) يتيح استكشاف أسرار الجذور الثلاثية في اللغة العربية من خلال ربط كل حرف عربي بأصله التصويري ودلالته الرمزية القديمة، ومقارنة التقاء هذه الرموز بالمعنى المعجمي.
+تطبيق ويب تعليمي وتفاعلي ثنائي اللغة (العربية / الإنجليزية) يهدف إلى استكشاف أسرار الجذور الثلاثية في اللغة العربية من خلال ربط كل حرف بأصله التصويري ودلالته الرمزية وهندسته البصرية.
 
-🔗 **[جرّب التطبيق مباشرة من هنا (Live Demo)](https://github.io)**
+🔗 [جرّب التطبيق مباشرة من هنا (Live Demo)](https://github.io)
 
 [📄 تحميل الوثيقة التوضيحية - Visual Semantic Manifesto (PDF)](./Visual_Semantic_Manifesto_v5_EN%20(1).pdf)
 
+### 🔬 الميزات العلمية والهندسية (وفق البيان التأسيسي v5.0)
+* **👁️ التقاء الصورة بالمعنى:** تفكيك الجذر الثلاثي إلى رموزه التصويرية القديمة وبيان كيفية تفاعل دلالاتها لإنتاج المعنى المعجمي.
+* **📐 التحليل الهندسي البصري:** تصنيف تلقائي للجذر إلى أنماط الالتحام الكلي، أو الفصل الابتدائي [1-2]، أو النهائي [2-1]، أو الفصل الكلي [1-1-1]، مع استخراج النواة الثنائية وفق صمامات الأمان المنهجية.
+* **🧬 هندسة المشتقات الاسمية:** توليد وتحليل اسم الفاعل (إزاحة الألف)، واسم المفعول (إزاحة الواو)، والصفة المشبهة (اللحام البصري بالياء) آلياً.
+* **🌳 مستكشف عائلة النواة الثنائية:** عرض تفاعلي لجميع الجذور المتفرعة من نفس الحرفين الأولين مع رصد أثر الحرف الثالث دلالياً وهندسياً.
+* **🌐 تكامل معجمي حي:** الربط المباشر مع قاعدة بيانات Google Sheets ومعجم Wiktionary الإلكتروني.
 
 ---
-
-### ✨ أبرز المميزات (Features)
-* **ربط الحرف بالرمز البصري:** استعراض الحروف العربية الـ 28 مع دلالاتها التصويرية ومعانيها الجوهرية.
-* **تكوين الجذور الثلاثية:** اختيار 3 رموز تفاعلياً لتكوين الجذر واستكشاف دلالته التركيبية.
-* **بحث معجمي ذكي ومتعدد المصادر:**
-  * أولوية البحث في المعجم المدمج وقاعدة بيانات **Google Sheets** المخصصة.
-  * اتصال تلقائي بالمعجم الإلكتروني المفتوح **Wiktionary API** لجلب التعريفات والأصول اللغوية لآلاف الجذور باللغتين العربية والإنجليزية.
-* **تحليل التقاء الصورة بالمعنى:** دمج الدلالات الرمزية للحروف الثلاثة لتفسير العلاقة بين الشكل البصري للحرف والمعنى اللغوي للجذر.
-* **واجهة مزدوجة اللغة (Bilingual):** دعم كامل للتبديل الفوري بين **العربية** و**الإنجليزية** مع الحفاظ على اتجاه القراءة الصحيح للجذر العربي.
-
-### 🛠️ التقنيات المستخدمة (Technologies)
-* **HTML5 / CSS3 / Vanilla JavaScript** (تصميم متجاوب وسريع بدون مكتبات خارجية ثقيلة).
-* **Google Sheets API** لإدارة وتحديث المعجم المخصص بسهولة.
-* **MediaWiki / Wiktionary API** لجلب المعاني المعجمية الحية.
-
----
-
-</div>
 
 ## Overview (English)
 
-**Symbolic Root Explorer** is an interactive, bilingual (Arabic / English) web application designed to explore the semantic depth of trilateral Arabic roots. By connecting each of the 28 Arabic letters to its ancient pictographic and symbolic origin, the tool demonstrates how the visual fusion of three symbols converges with the lexical meaning of a root.
+An interactive bilingual (Arabic / English) web application designed to explore the secrets of Arabic triliteral roots by linking each letter to its ancient pictographic origin, symbolic meaning, and visual-geometric structure.
 
-🔗 **[Launch Live Application](https://github.io)**
+🔗 [Launch Live Application](https://github.io)
 
 [📄 Read the Visual Semantic Manifesto (PDF)](./Visual_Semantic_Manifesto_v5_EN%20(1).pdf)
 
-### Key Capabilities
-* **Symbolic Letter Deck:** Interactive cards mapping all 28 Arabic letters to their visual archetypes and core semantic traits.
-* **Hybrid Lexicon Engine:** Queries a built-in curated lexicon and a live **Google Sheets** database first, falling back seamlessly to **Wiktionary API** (Arabic & English) for thousands of additional roots.
-* **Visual-Semantic Synthesis:** Automatically generates a structural breakdown showing how the three chosen symbols combine to form the root's concept.
-* **Instant Bilingual Toggle:** Switch effortlessly between Arabic (`RTL`) and English (`LTR`) while preserving the native right-to-left order of Arabic root slots.
+### 🔬 Scientific & Geometric Features (Based on Manifesto v5.0)
+* **👁️ Image & Meaning Fusion:** Deconstructs triliteral roots into their primitive pictographic symbols to reveal how lexical meaning emerges.
+* **📐 Visual-Geometric Analysis:** Automatic root classification into Total Fusion, Initial Break [1-2], Final Break [2-1], or Total Disconnection [1-1-1], isolating the bilateral core via methodological safety valves.
+* **🧬 Nominal Derivatives Geometry:** Automated generation and structural analysis of Active Participles (Alif-disconnection), Passive Participles (Waw-disconnection), and Stative Adjectives (Ya-visual welding).
+* **🌳 Bilateral Core Family Explorer:** Interactive discovery of all sibling roots sharing the first two radicals, highlighting the semantic and geometric shift of the third radical.
+* **🌐 Live Lexical Integration:** Connected dynamically to Google Sheets and the online Wiktionary API.
 
 ---
 
-### 📄 حقوق النشر والترخيص (Copyright & License)
-* **© 2026 عبد المجيد حراف (Abdelmajid Harraf). جميع الحقوق محفوظة (All rights reserved).**
-* هذا المشروع مرخّص بموجب رخصة **MIT License** — راجع ملف [`LICENSE`](LICENSE) للمزيد من التفاصيل.
+© 2026 عبد المجيد حراف (Abdelmajid Harraf). جميع الحقوق محفوظة.
